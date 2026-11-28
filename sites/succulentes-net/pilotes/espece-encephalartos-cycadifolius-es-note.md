@@ -18,3 +18,5 @@
 
 ## 28/11/2026 (lot ENC-ES04)
 - Lien(s) ES entrant(s) posé(s) : *friderici-guilielmi* 40272 (replace_in_content limité aux ids, simulation puis application, 1 remplacement par lien) ; brouillon aligné.
+
+- 28/11/2026 (lot ENC-ES05) : lien vers *Encephalartos ghellinckii* 39915 posé (Confusiones), simulation 1 / application 1 ; *ghellinckii* n'est plus « sans page ES » (*friderici-guilielmi*, juste avant, reste non lié dans cette fiche : lot ENC-ES04). Brouillon régénéré depuis le REST (0 écart).

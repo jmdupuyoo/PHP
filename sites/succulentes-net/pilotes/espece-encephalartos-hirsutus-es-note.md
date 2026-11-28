@@ -1,0 +1,14 @@
+# Note — *Encephalartos hirsutus* (ES 40237), https://succulentes.net/es/orden-cycadales/encephalartos/hirsutus/
+
+## Reprise du 28/11/2026 (lot ENC-ES05, mode R de fait)
+- État trouvé en ligne le 28/11 : page ES **40237** déjà publiée le 08/11/2026 18:48 (création groupée hors lot ; parent 39595, slug `hirsutus`, groupe FR 26194 / IT 27820 / EN 16734 correct), **sans SEO** et non conforme (traduction de la FR, « « Encephalartos azules» » mal typographié, Species+ « 2 de octubre »). Révisions WordPress conservées.
+- **Réécriture complète du contenu** (update_content) d'après l'EN 16734, la FR 26194 et leurs notes.
+- SEO : « Encephalartos hirsutus: cícada de Limpopo en peligro crítico » (60 ; premier essai à 62 corrigé, sans « cícada de Venda », qui aurait été un nom inventé) ; meta 151 ; mot-clé « Encephalartos hirsutus » ; `<title>` vérifié. ≈ 4 400 mots. Hreflang vérifiés.
+- **PlantZAfrica relue le 28/11/2026** (UA de navigateur ; Zondi & Mnisi, juin 2023) : statut « CR (Possibly Extinct in the Wild) », 2006 et 2020, collines de granite (discordant), « frost tolerant », pollen à −15 °C ; **nom afrikaans « Venda-broodboom » (SA Tree No 14.6) attesté** — ajouté en ES ; l'EN 16734 dit qu'aucun nom afrikaans n'est attesté : à reprendre en EN/FR/IT. CSSA /species/ : *hirsutus* dans la galerie, sans statut.
+- Species+ (API, 27914, 28/11) : I, UE A, avis SRG défavorable Afrique du Sud (03/12/2010, 20/06/2011, 07/02/2013 en vigueur), consultation SRG 109 « In consultation » (16/09/2026, décision de genre) **ajoutée** (absente de l'EN) ; nom anglais « Venda cycad ».
+- Toxicité : formule des genres autres que *Cycas* ; pas de BMAA. Pépiniériste : aucun nommé (vivero de Pretoria anonyme). Lavaud, Wikipédia : non. JZT : aucune observation (dit).
+- Localités (CR, Q47) : Limpopo, région du Soutpansberg (massif) ; « una reserva natural privada » ; **retirés** : Alldays et Messina (cartes au 1:250 000, → « cuadrículas de los mapas »), **Kruger National Park** (aire protégée nommée dans l'EN, § BMP-S) → « áreas protegidas gestionadas por los parques nacionales sudafricanos… uno de esos parques ». Nom « Venda cycad » gardé (région, nom officiel Species+).
+- Liens sortants (200) : genre, *eugene-maraisii* 40250, *lehmannii* 40283, *princeps* 40258, *dolomiticus* 39906, *dyerianus* 39912, *middelburgensis* 40269, *transvenosus* 40239, *horridus* 40254, « Lee también » (2).
+- Liens entrants : index 39595 (28/11) ; *dolomiticus* 39906 (Confusiones, 28/11) ; déjà liée depuis *eugene-maraisii*, *middelburgensis*, *dyerianus*.
+- Brouillon `espece-encephalartos-hirsutus-es.html` = REST converti, identique au texte en ligne (0 écart).
+- Points douteux (exposés) : année 1995/1996 ; PlantZAfrica (tige dressée, pétiole 300 mm, folioles basales non réduites en épines ; granite) / protologue ; une plante en 2015 (SANBI) / aucune en 2020 (PlantZAfrica).

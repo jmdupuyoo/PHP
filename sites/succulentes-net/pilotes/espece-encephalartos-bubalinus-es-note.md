@@ -16,3 +16,5 @@
 - Liens entrants : index 39595 (simulation 1 puis application 1) ; *concinnus* 39769 (voir plus bas) ; aucune autre fiche ES ne cite l'espèce.
 - Points douteux : critères de l'évaluation UICN 2024 inconnus ; avis SRG « importations depuis l'Afrique du Sud » pour une espèce est-africaine (repris tel quel de Species+) ; aucun effectif publié.
 - 03/11/2026 (fin de lot) : lien entrant posé depuis *concinnus* 39769 (lot ENC-ES03, Taxonomía, première mention) — simulation puis application, brouillon `espece-encephalartos-concinnus-es.html` aligné.
+
+- 28/11/2026 (lot ENC-ES05) : lien vers *Encephalartos hildebrandtii* 40251 posé (Confusiones, première puce), simulation 1 / application 1 ; *hildebrandtii* n'est plus « sans page ES ». Brouillon régénéré depuis le REST (0 écart).

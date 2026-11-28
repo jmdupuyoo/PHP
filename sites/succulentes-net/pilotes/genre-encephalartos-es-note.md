@@ -37,3 +37,5 @@
 
 ## 28/11/2026 (lot ENC-ES04)
 - Lignes d'index liées : *dyerianus* 39912 (03/11), *equatorialis* 39929, *eugene-maraisii* 40250, *ferox* 40276, *friderici-guilielmi* 40272 (28/11) — replace_in_content limité à 39595, chaînes « <li><em>Encephalartos X</em> auteur » uniques, simulation puis application (1 + 4) ; brouillon aligné (texte identique au texte en ligne). 20 lignes liées au total ; les 45 autres espèces ont une page ES (44 créées le 08/11 par un autre processus, *ghellinckii* 39915 le 03/11) mais leur ligne n'est pas encore liée. Mentions du corps non liées.
+
+- 28/11/2026 (lot ENC-ES05) : lignes d'index liées pour *ghellinckii* 39915, *gratus* 40247, *heenanii* 40273, *hildebrandtii* 40251, *hirsutus* 40237 (simulation 5 / application 5, une par chaîne). Mentions du corps non liées (comme les lots précédents). Brouillon `genre-encephalartos-es.html` régénéré depuis le REST (0 écart ; attribut sizeSlug « full » de l'image 5556 conservé).

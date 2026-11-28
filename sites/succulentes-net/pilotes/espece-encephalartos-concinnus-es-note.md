@@ -18,3 +18,5 @@
 
 ## 28/11/2026 (lot ENC-ES04)
 - Lien(s) ES entrant(s) posé(s) : *ferox* 40276 (replace_in_content limité aux ids, simulation puis application, 1 remplacement par lien) ; brouillon aligné.
+
+- 28/11/2026 (lot ENC-ES05) : lien vers *Encephalartos gratus* 40247 posé (Taxonomía, « más general, con … »), simulation 1 / application 1 ; *gratus* n'est plus « sans page ES ». Brouillon régénéré depuis le REST (0 écart).
