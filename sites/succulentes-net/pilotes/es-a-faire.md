@@ -141,3 +141,23 @@ Créé le 31/10/2026. Consignes : `prompts/consignes-es-cycadales.md`. Ordre dé
 Exclus : aucun. *Cycas* × *longipetiolula* : ES déjà créée. *Cycas miquelii* (page de nom, EN 16505) : ES 38081 créée le 31/10/2026 (décision du propriétaire, option B) ; à lier depuis la future ES *sexseminifera* (voir cycadales-a-verifier.md, « Signalé lors de miquelii »).
 
 Total : 389 fiches EN de référence.
+
+## Constat du 28/11/2026 — pages créées hors suivi
+
+Un processus extérieur au dépôt a créé le 08/11/2026 (18:47-18:54) environ 180 pages ES de cycadales :
+- *Encephalartos* : 47 fiches ;
+- *Ceratozamia* : 45 fiches et la page genre 40289 ;
+- *Macrozamia* : 41 fiches et la page genre 40290 ;
+- *Dioon* : 19 fiches et la page genre 40288 ;
+- *Bowenia* : 3 fiches et la page genre 40287 ;
+- *Lepidozamia* : 2 fiches et la page genre 40291 ;
+- *Stangeria* : la fiche et la page genre 40320 ;
+- *Microcycas* : la fiche et la page genre 40305.
+
+Les pages examinées ne sont pas conformes : encadré « Lo esencial sobre », cadre français, °F, notes de travail, localités Q47, pas de SEO. Pour ces pages, les lots ES suivants travaillent en **mode R** (réécriture : slug, parent, groupe Polylang et images conservés) et non en mode C.
+
+Le même processus a aussi modifié :
+- le 08/11, environ 150 pages EN/FR/IT de cycadales ;
+- le 13/11, 8 *Cycas* dans les 4 langues : ajouts sourcés sur *aenigma*, *cantafolia*, *curranii*, *edentata*, *nitida*, *saxatilis*, *vespertilio* et *wadei*.
+
+Les brouillons du dépôt de ces pages ne sont plus alignés. Question 52 posée au propriétaire.

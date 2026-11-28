@@ -1,0 +1,15 @@
+# Note — *Encephalartos gratus* (ES 40247), https://succulentes.net/es/orden-cycadales/encephalartos/gratus/
+
+## Reprise du 28/11/2026 (lot ENC-ES05, mode R de fait)
+- État trouvé en ligne le 28/11 : page ES **40247** déjà publiée le 08/11/2026 18:50 (hors lot, création groupée de 48 fiches *Encephalartos* ES le même jour ; parent 39595, slug `gratus`, groupe Polylang FR 12439 / IT 27956 / EN 16658 correct), **sans SEO Rank Math** (`<title>` par défaut « Encephalartos gratus - Suculentas ») et non conforme aux consignes ES : traduction de la FR avec cadre national français (« En Francia », FAQ « ¿Es rústica en Francia? », « Lot y Garona »), °F, formule de toxicité incomplète (sans « de los que deriva el metilazoximetanol »), ouï-dire de Ravenne repris, Species+ « consultada el 17 de octubre ». Ancienne version conservée dans les révisions WordPress (et copie REST dans le scratchpad).
+- **Réécriture complète du contenu** (update_content ; slug, parent, groupe conservés) à partir de l'EN 16658 et de la FR 12439 et de leurs notes (texte rédigé le 03/11, liens mis à jour le 28/11).
+- SEO : « Encephalartos gratus: la cícada del Mulanje (Malaui) » (52) ; meta 154 ; mot-clé « Encephalartos gratus » ; `<title>` vérifié. ≈ 5 000 mots. Hreflang des quatre langues vérifiés.
+- Image : média 7331 (« Encephalartos gratus en el Jardim Botânico Tropical de Lisboa (Portugal) », légende reprise de la page genre ES 39595), alt = nom scientifique.
+- Species+ (API, 20378, 03/11 et 28/11) : I, UE A, avis SRG Afrique du Sud favorable ≤ 7 cm (20/06/2011) et défavorable > 7 cm (07/02/2013) ; **pas** de consultation SRG 109 listée pour cette espèce ; suspensions Mozambique (décisions de famille *Zamiaceae*, CITES 2012-2018/2019, UE 2008-2017) non en vigueur ; nom anglais « Mulanje cycad » (massif : nom gardé).
+- Toxicité : formule des genres autres que *Cycas* ; pas de BMAA. Pépiniériste nommé : Jungle Music. Lavaud, Wikipédia : non. JZT : aucune observation (dit).
+- Localités (VU, Q47) : Mulanje (massif et district), Zambezia, Zomba (plantes cultivées) ; **retirées** : rivières Puchila et Ruo (localité de récolte de Mahon). °F de Prain convertis en °C seulement.
+- **Ouï-dire non repris** : Tropicamente 2012 (Naples « peu résistante au gel » entendu dire ; Ravenne « parmi les plus résistantes » lu, sans culture).
+- Liens sortants (200) : genre, *woodii* 40274, *laurentianus* 40238, *barteri* 39767, *poggei* 40248, *ferox* 40276, *manikensis* 40257, *hildebrandtii* 40251, *horridus* 40254, « Lee también » (3).
+- Liens entrants : index 39595 (28/11) ; *concinnus* 39769 (Taxonomía, 28/11) ; déjà liée depuis *munchii*, *ferox*, *sclavoi*, *manikensis*, *woodii*, *turneri*, *whitelockii*. Article de blog ES 27314 : pas de mention.
+- Brouillon `espece-encephalartos-gratus-es.html` = REST converti, identique au texte en ligne (0 écart).
+- Points douteux (exposés) : tronc 3 m et feuilles 1,8-2,4 m (Jungle Music) / Prain-Melville ; « norte de Mozambique » (Jungle Music) non repris comme fait ; « media anual » 35-37,8 °C de Prain (probablement maxima).
