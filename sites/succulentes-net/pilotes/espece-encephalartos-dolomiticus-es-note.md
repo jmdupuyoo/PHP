@@ -22,3 +22,4 @@
 - 28/11/2026 (lot ENC-ES05) : lien vers *Encephalartos hirsutus* 40237 posé (Confusiones), simulation 1 / application 1 ; *hirsutus* n'est plus « sans page ES ». Brouillon régénéré depuis le REST (0 écart).
 
 - 28/11/2026 (lot ENC-ES06) : lien ES posé vers *horridus* 40254 (Toxicidad), première mention hors introduction, encadré, titres et sources (simulation puis application, 1 remplacement) ; ces espèces ne sont plus « sans page ES ». Brouillon aligné (0 écart).
+- 28/11/2026 (lot ENC-ES09) : lien ES posé vers *middelburgensis* 40269 (Confusiones, liste), première mention hors introduction, encadré, titres et sources (simulation puis application) ; l’espèce n’est plus « sans page ES ». Brouillon aligné (mêmes remplacements).

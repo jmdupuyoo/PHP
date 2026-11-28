@@ -17,3 +17,4 @@
 
 - 28/11/2026 (lot ENC-ES06) : lien ES posé vers *horridus* 40254 (Toxicidad), première mention hors introduction, encadré, titres et sources (simulation puis application, 1 remplacement) ; ces espèces ne sont plus « sans page ES ». Brouillon aligné (0 écart).
 - 28/11/2026 (lot ENC-ES07) : lien ES posé vers *lebomboensis* 40262 (Confusiones), première mention hors introduction, encadré, titres et sources (simulation puis application, 1 remplacement) ; *lebomboensis* n'est plus « sans page ES ». Brouillon aligné (0 écart).
+- 28/11/2026 (lot ENC-ES09) : liens ES posés vers *natalensis* 40267 et *msinganus* 40282 (Confusiones, liste), première mention hors introduction, encadré, titres et sources (simulation puis application) ; ces espèces ne sont plus « sans page ES ». Brouillon aligné (mêmes remplacements).

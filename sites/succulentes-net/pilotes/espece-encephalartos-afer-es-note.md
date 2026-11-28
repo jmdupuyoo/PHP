@@ -13,7 +13,7 @@
 - Nom : *afer* suivi (WLoC, IPNI), *caffer* présenté comme ancienne graphie (titre SEO et intro) ; nom afrikaans injurieux de PlantZAfrica non reproduit (comme FR/EN).
 - Retouche après création : « cotonets » (régionalisme) → « cochinillas algodonosas » (simulation 1 / application 1).
 - Message d'Agen repris de l'EN (jeune plante sous éclairage artificiel, 2009, *afer*) : ce n'est pas le message sur *lebomboensis* écarté par le propriétaire.
-- Liens sortants (200) : genre 39595 ; *altensteinii* 39679 et *arenarius* 39722 (Híbridos, posés après création) ; *Cycas revoluta* 24488 (toxicité) ; « Lee también » (3, dont l'article jardins italiens 27314). *trispinosus*, *latifrons*, *longifolius*, *ngoyanus*, *villosus*, *horridus* : pas de page ES.
+- Liens sortants (200) : genre 39595 ; *altensteinii* 39679 et *arenarius* 39722 (Híbridos, posés après création) ; *Cycas revoluta* 24488 (toxicité) ; « Lee también » (3, dont l'article jardins italiens 27314). *trispinosus*, *latifrons*, *longifolius*, *villosus*, *horridus* : pas de page ES (à la création).
 - Liens entrants : page genre *Zamia* ES 38672 (« *Zamia afra* (hoy *Encephalartos afer*) ») ; index 39595.
 - Points douteux (exposés) : dimensions de la tige (Dyer / PlantZAfrica) ; population du KwaZulu-Natal (Jungle Music seulement, non confirmée) ; séparation *longifolius*/*caffer* attribuée à Hutchinson et Rattray (PlantZAfrica).
 
@@ -23,3 +23,4 @@
 - 28/11/2026 (lot ENC-ES06) : lien ES posé vers *horridus* 40254 (Toxicidad), première mention hors introduction, encadré, titres et sources (simulation puis application, 1 remplacement) ; ces espèces ne sont plus « sans page ES ». Brouillon aligné (0 écart).
 - 28/11/2026 (lot ENC-ES07) : lien ES posé vers *latifrons* 40256 (Híbridos), première mention hors introduction, encadré, titres et sources (simulation puis application, 1 remplacement) ; *latifrons* n'est plus « sans page ES ». Brouillon aligné (0 écart).
 - 28/11/2026 (lot ENC-ES08) : lien ES posé vers *longifolius* 40280 (Confusiones, « La confusión histórica »), première mention hors introduction, encadré, titres et sources (simulation puis application, 1 remplacement) ; *longifolius* n'est plus « sans page ES ». Brouillon aligné (texte identique au REST).
+- 28/11/2026 (lot ENC-ES10) : lien ES posé vers *ngoyanus* 40277 (Confusiones, « la confusión más probable »), première mention hors introduction, encadré, titres et sources (simulation puis application, 1 remplacement) ; *ngoyanus* n'est plus « sans page ES ». Brouillon aligné (texte identique au REST).
