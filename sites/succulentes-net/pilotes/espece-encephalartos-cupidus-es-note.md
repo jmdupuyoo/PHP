@@ -11,6 +11,9 @@
 - Pépiniériste nommé : Jungle Music. Lavaud, Wikipédia : non. JZT : aucune observation (dit).
 - Localités (CR, Q47) : gardés Mpumalanga, escarpement du Drakensberg, ríos Blyde et Steelpoort (rivières limites d'aire, admises ; nom « Blyde River cycad » gardé pour cette raison), districts de Pilgrim's Rest et Lydenburg, White River (ville du jardin du type cultivé). **Retirés** : « Blyde River Nature Reserve » (→ « una reserva natural provincial »), ferme « Steenveld » (→ « una finca »), nom du propriétaire du jardin (collection privée : « un jardín privado de White River ») et de l'expéditeur de la feuille.
 - **Ouï-dire non chiffré non repris** : avis Tropicamente 2008 (« nessun problema » au froid, sans culture), présent dans EN 16744 (et FR/IT).
-- Liens sortants (200) : genre, « Lee también » (3). Sans page ES : *dyerianus*, *munchii*, *middelburgensis*, *inopinus*, *horridus*.
+- Liens sortants (200) : genre, « Lee también » (3). Sans page ES : *munchii*, *middelburgensis*, *inopinus*, *horridus*.
 - Liens entrants : index 39595 (simulation 1, application 1). Mention du corps de la page genre (Conservación, liste CR) non liée, comme pour les lots ENC-ES01/02. Aucune autre fiche ES ne cite l'espèce (*Cycas cupida* 37515 : « cupidus » comme mot latin seulement).
 - Points douteux (exposés) : tronc 75 cm (protologue) / ~15 cm (PlantZAfrica) ; Limpopo éteint (2004) / rapports non confirmés (2017).
+
+## 28/11/2026 (lot ENC-ES04)
+- Lien(s) ES entrant(s) posé(s) : *dyerianus* 39912 (replace_in_content limité aux ids, simulation puis application, 1 remplacement par lien) ; brouillon aligné.

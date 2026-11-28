@@ -13,7 +13,10 @@
 - **Ouï-dire non repris** : avis non chiffré de Fous de palmiers (espèce « parfois citée parmi les *Encephalartos* à folioles fines réputés plus rustiques », EN/FR) retiré, ainsi que sa source. Gardé : message de 2011 (plantes vues dans un jardin sud-africain).
 - Pépiniériste : aucun. Simon Lavaud : non nommé. Wikipédia : non. JZT : aucune observation (dit).
 - Localités (EW) : province de Limpopo et escarpement du Drakensberg (région) seulement, comme EN/FR ; localité jamais publiée.
-- Liens sortants (200) : genre 39595 ; « Lee también » (2, comme l'EN). *laevifolius*, *lanatus*, *humilis*, *friderici-guilielmi*, *ghellinckii*, *horridus* : non liés ; *cycadifolius* 39832 lié en fin de lot (voir plus bas).
+- Liens sortants (200) : genre 39595 ; « Lee también » (2, comme l'EN). *laevifolius*, *lanatus*, *humilis*, *ghellinckii*, *horridus* : non liés ; *cycadifolius* 39832 lié en fin de lot (voir plus bas).
 - Liens entrants : index 39595 (simulation 1 puis application 1) ; aucune autre fiche ES ne cite l'espèce.
 - Points douteux : Rogers & Pillay 2006 (cité par le SANBI) non lu ; une seule mesure de feuille de 1,2 m « ? » (Vorster).
 - 03/11/2026 (fin de lot) : lien posé vers *cycadifolius* 39832 (page créée entre-temps par le lot ENC-ES03 ; Híbridos, première mention) — simulation 1 puis application 1, brouillon aligné (0 écart). *cycadifolius* retiré des espèces « sans page ES ».
+
+## 28/11/2026 (lot ENC-ES04)
+- Lien(s) ES entrant(s) posé(s) : *friderici-guilielmi* 40272 (replace_in_content limité aux ids, simulation puis application, 1 remplacement par lien) ; brouillon aligné.

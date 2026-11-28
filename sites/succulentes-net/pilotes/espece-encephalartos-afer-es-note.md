@@ -13,6 +13,9 @@
 - Nom : *afer* suivi (WLoC, IPNI), *caffer* présenté comme ancienne graphie (titre SEO et intro) ; nom afrikaans injurieux de PlantZAfrica non reproduit (comme FR/EN).
 - Retouche après création : « cotonets » (régionalisme) → « cochinillas algodonosas » (simulation 1 / application 1).
 - Message d'Agen repris de l'EN (jeune plante sous éclairage artificiel, 2009, *afer*) : ce n'est pas le message sur *lebomboensis* écarté par le propriétaire.
-- Liens sortants (200) : genre 39595 ; *altensteinii* 39679 et *arenarius* 39722 (Híbridos, posés après création) ; *Cycas revoluta* 24488 (toxicité) ; « Lee también » (3, dont l'article jardins italiens 27314). *trispinosus*, *latifrons*, *ferox*, *longifolius*, *ngoyanus*, *villosus*, *horridus* : pas de page ES.
+- Liens sortants (200) : genre 39595 ; *altensteinii* 39679 et *arenarius* 39722 (Híbridos, posés après création) ; *Cycas revoluta* 24488 (toxicité) ; « Lee también » (3, dont l'article jardins italiens 27314). *trispinosus*, *latifrons*, *longifolius*, *ngoyanus*, *villosus*, *horridus* : pas de page ES.
 - Liens entrants : page genre *Zamia* ES 38672 (« *Zamia afra* (hoy *Encephalartos afer*) ») ; index 39595.
 - Points douteux (exposés) : dimensions de la tige (Dyer / PlantZAfrica) ; population du KwaZulu-Natal (Jungle Music seulement, non confirmée) ; séparation *longifolius*/*caffer* attribuée à Hutchinson et Rattray (PlantZAfrica).
+
+## 28/11/2026 (lot ENC-ES04)
+- Lien(s) ES entrant(s) posé(s) : *ferox* 40276 (replace_in_content limité aux ids, simulation puis application, 1 remplacement par lien) ; brouillon aligné.

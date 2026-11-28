@@ -12,6 +12,9 @@
 - Pépiniériste : aucun nommé (« un vivero alemán », comme l'EN). Simon Lavaud : non nommé. Wikipédia : non. JZT : aucune observation publiée (dit).
 - Forums : Salento (Tropicamente, 12/2009 : dégâts après une nuit à −1 °C ; 10/2009 : nouvelles feuilles ; 12/2008 : avis de groupe tiré de sa propre expérience, gardé comme dans *arenarius* ES) ; Fous de palmiers (jeune plante 2010-2011, graines 2013).
 - Localités (EN, Q47) : montes Chimanimani (massif), provinces de Manica et Manicalandia, districts de Chimanimani et Chipinge, Rusape (ville proche du jardin de culture) ; « Mona farm » (nom de la ferme-jardin de R. C. Munch, EN) non repris ; aucune coordonnée.
-- Liens sortants (200) : genre 39595 ; *concinnus* 39769 (lot ENC-ES03, Confusiones, première mention hors intro/encadré) ; « Lee también » (2, comme l'EN). *manikensis*, *pterogonus*, *munchii*, *ferox*, *tegulaneus*, *villosus*, *whitelockii*, *horridus* : pas de page ES.
+- Liens sortants (200) : genre 39595 ; *concinnus* 39769 (lot ENC-ES03, Confusiones, première mention hors intro/encadré) ; « Lee también » (2, comme l'EN). *manikensis*, *pterogonus*, *munchii*, *tegulaneus*, *villosus*, *whitelockii*, *horridus* : pas de page ES.
 - Liens entrants : index 39595 (simulation 1 puis application 1) ; *concinnus* 39769 (Confusiones, simulation puis application, brouillon aligné).
 - Points douteux (exposés) : holotype SRGH (protologue) / PRE (WLoC) et numéros 445/554 ; statut « éteint » (Flora of Zimbabwe, SABONET 2002) / EN (UICN 2022) ; culture en pot ou en pleine terre des plantes du Salento inconnue.
+
+## 28/11/2026 (lot ENC-ES04)
+- Lien(s) ES entrant(s) posé(s) : *ferox* 40276 (replace_in_content limité aux ids, simulation puis application, 1 remplacement par lien) ; brouillon aligné.

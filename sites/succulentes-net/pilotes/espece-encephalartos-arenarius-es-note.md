@@ -12,6 +12,9 @@
 - Pépiniériste nommé : Jungle Music (source commerciale, comme l'EN). Simon Lavaud : non nommé (non nécessaire). Wikipédia : non utilisée. JZT : aucune observation publiée sur l'espèce.
 - Localités (EN, Q47) : district d'Alexandria seulement ; **retirés** par rapport à l'EN : vallée de la Kaba, Woody Cape (localité type), rive droite de la Bushmans (population hybride → « otra localidad del mismo sector, a orillas de un río »), « Kaba valley population » → « población de la localidad tipo », route N2 → « una carretera nacional » ; noms « Kwa Qaba cycad » et « uMphanga wakwa Qaba » (formés sur une localité) décrits sans être cités. **EN 16779 / FR 26215 / IT 27778 à aligner** (signalé dans cycadales-a-verifier.md).
 - Agen (substrat sableux, 2009) repris de l'EN : message sur *arenarius*.
-- Liens sortants (200) : genre 39595 ; *altensteinii* 39679 (Híbridos, posé après création) ; article 27314 (jardins italiens) et « Lee también » (3). *latifrons*, *lehmannii*, *horridus*, *trispinosus*, *ferox*, *laurentianus*, *transvenosus*, *woodii* : pas de page ES.
+- Liens sortants (200) : genre 39595 ; *altensteinii* 39679 (Híbridos, posé après création) ; article 27314 (jardins italiens) et « Lee también » (3). *latifrons*, *lehmannii*, *horridus*, *trispinosus*, *laurentianus*, *transvenosus*, *woodii* : pas de page ES.
 - Liens entrants : *altensteinii* 39679, *afer* 39599 (lot) ; index 39595 ; aucune fiche ES *Cycas*/*Zamia* ne cite l'espèce.
 - Points douteux (exposés) : taille des cônes (Dyer 35-45 × 20 cm / PlantZAfrica 50-60 × 25-30 cm) ; année 1955 (IPNI) / 1956 (WLoC) ; climat de l'aire (gel, pluies) sans source lisible.
+
+## 28/11/2026 (lot ENC-ES04)
+- Lien(s) ES entrant(s) posé(s) : *ferox* 40276 (replace_in_content limité aux ids, simulation puis application, 1 remplacement par lien) ; brouillon aligné.

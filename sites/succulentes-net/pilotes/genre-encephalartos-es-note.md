@@ -34,3 +34,6 @@
 
 ## 03/11/2026 (lot ENC-ES03)
 - Lignes d'index liées : *concinnus* 39769, *cupidus* 39793, *cycadifolius* 39832, *delucanus* 39852, *dolomiticus* 39906 (replace_in_content limité à 39595, chaînes « <li><em>Encephalartos X</em> auteur » uniques, simulation 1 puis application 1 pour chaque fiche) ; brouillon aligné par les mêmes remplacements (cmpall : texte et liens identiques au texte en ligne, y compris les lignes ENC-ES02). Mentions du corps non liées (*cupidus* 1, *cycadifolius* 6, *dolomiticus* 3).
+
+## 28/11/2026 (lot ENC-ES04)
+- Lignes d'index liées : *dyerianus* 39912 (03/11), *equatorialis* 39929, *eugene-maraisii* 40250, *ferox* 40276, *friderici-guilielmi* 40272 (28/11) — replace_in_content limité à 39595, chaînes « <li><em>Encephalartos X</em> auteur » uniques, simulation puis application (1 + 4) ; brouillon aligné (texte identique au texte en ligne). 20 lignes liées au total ; les 45 autres espèces ont une page ES (44 créées le 08/11 par un autre processus, *ghellinckii* 39915 le 03/11) mais leur ligne n'est pas encore liée. Mentions du corps non liées.

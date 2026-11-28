@@ -12,6 +12,9 @@
 - Localités (CR, Q47) : gardés provinces, districts de Gwanda et Mberengwa (Belingwe), West Nicholson (bourg), río Runde/Lundi (rivière, admise par la consigne du lot ; nom anglais « Runde cycad » gardé pour la même raison). **Retirés** par rapport à l'EN : « Bubiana Conservancy » (→ « un área de conservación de la región »), « ravine near the Lundi bridge » (→ « un barranco cerca del río Lundi »), localisation précise de la colonie (« a few miles south-east of West Nicholson » gardée au niveau du bourg).
 - Forums : Salento 12/2009 (−1 °C, dégâts) et avis 2008 du même cultivateur fondé sur son expérience, Naples 2010, Ravenne, Deux-Sèvres 2010 ; *Notocactus concinnus* signalé.
 - **Liens posés par le lot parallèle ENC-ES02 (03/11/2026)** dans cette fiche : *bubalinus* 39812 (Taxonomía) et *chimanimaniensis* 39900 (Confusiones) ; gardés, brouillon aligné.
-- Liens sortants (200) : genre 39595, *chimanimaniensis* 39900, *bubalinus* 39812, « Lee también » (3). Sans page ES : *manikensis*, *pterogonus*, *munchii*, *tegulaneus*, *gratus*, *ferox*, *horridus*.
+- Liens sortants (200) : genre 39595, *chimanimaniensis* 39900, *bubalinus* 39812, « Lee también » (3). Sans page ES : *manikensis*, *pterogonus*, *munchii*, *tegulaneus*, *gratus*, *horridus*.
 - Liens entrants : index 39595 (simulation 1, application 1) ; *chimanimaniensis* 39900 (posé par ENC-ES02). Aucune fiche ES *Cycas*/*Zamia*/ENC-ES01 ne cite l'espèce. Mentions du corps de la page genre : aucune hors index.
 - Points douteux (exposés) : effectifs 2010 et nattes de couchage (LLIFLE seulement) ; ancien statut EN non daté ; troncs de 3-4 m (sources horticoles) contre 2,5 m (protologue).
+
+## 28/11/2026 (lot ENC-ES04)
+- Lien(s) ES entrant(s) posé(s) : *ferox* 40276 (replace_in_content limité aux ids, simulation puis application, 1 remplacement par lien) ; brouillon aligné.

@@ -12,6 +12,9 @@
 - Localités (CR, possiblement éteinte à l'état sauvage, Q47) : gardés sud-est du Limpopo, extrémité nord du Drakensberg, altitude 1200 m. **Retirés** : Penge, The Downs (« north of Penge and south of The Downs »), « Wolkberg area ». **Noms communs « Wolkberg cycad » / « Wolkberg-broodboom » décrits sans être cités** (formés sur un massif qui est aussi la localité donnée par PlantZAfrica ; règle Q47, comme les noms « Kwa Qaba » d'*arenarius*). À arbitrer si le propriétaire préfère citer le nom officiel Species+. **EN 17002 / FR 26209 / IT 27796 à aligner** (intro, encadré, Taxonomie, Noms communs, SEO EN éventuel).
 - **Ouï-dire non chiffrés non repris** : avis Tropicamente 2008 (« nessun problema », sans culture) ; témoignage indirect Fous de palmiers 2011 (cultivateur sud-africain anonyme, sans lieu ni valeur) — présents dans EN 17002 (et FR/IT probablement).
 - Notes de travail de l'EN non reprises : « The original description … could not be consulted », « As neither original paper could be consulted… », « the character it referred to has not been checked » (→ « Las fuentes disponibles no detallan las razones de la sinonimia… »).
-- Liens sortants (200) : genre, « Lee también » (3). Sans page ES : *eugene-maraisii*, *dyerianus*, *middelburgensis*, *nubimontanus*, *hirsutus*, *horridus*.
+- Liens sortants (200) : genre, « Lee también » (3). Sans page ES : *middelburgensis*, *nubimontanus*, *hirsutus*, *horridus*.
 - Liens entrants : index 39595 (simulation 1, application 1). Mentions du corps de la page genre (3) non liées, comme pour les lots précédents. Aucune autre fiche ES ne cite l'espèce.
 - Points douteux : effectifs divergents (NDF, BMP-S 2017, PlantZAfrica/UICN), tous exposés ; germination 5 % (NDF) et 6-8 semaines (PlantZAfrica).
+
+## 28/11/2026 (lot ENC-ES04)
+- Lien(s) ES entrant(s) posé(s) : *dyerianus* 39912, *eugene-maraisii* 40250 (replace_in_content limité aux ids, simulation puis application, 1 remplacement par lien) ; brouillon aligné.
