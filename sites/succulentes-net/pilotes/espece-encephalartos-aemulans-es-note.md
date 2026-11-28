@@ -16,3 +16,4 @@
 - Points douteux (exposés, repris de l'EN) : taille des cônes mâles 29-33 (-38) cm (Vorster) contre 22-38 cm (PlantZAfrica) ; phénologie (Vorster / PlantZAfrica) ; croissance « rapide » (PlantZAfrica) contre « modérée » (Jungle Music) ; population (centaines en 1990, ~600 adultes en 2012, 150-250 selon PlantZAfrica).
 
 - 28/11/2026 (lot ENC-ES06) : lien ES posé vers *horridus* 40254 (Toxicidad), première mention hors introduction, encadré, titres et sources (simulation puis application, 1 remplacement) ; ces espèces ne sont plus « sans page ES ». Brouillon aligné (0 écart).
+- 28/11/2026 (lot ENC-ES07) : lien ES posé vers *lebomboensis* 40262 (Confusiones), première mention hors introduction, encadré, titres et sources (simulation puis application, 1 remplacement) ; *lebomboensis* n'est plus « sans page ES ». Brouillon aligné (0 écart).

@@ -24,3 +24,4 @@
 - 28/11/2026 (lot ENC-ES05) : lien vers *Encephalartos ghellinckii* 39915 posé (Híbridos, « y quizá … »), simulation 1 / application 1 ; *ghellinckii* n'est plus « sans page ES ». Brouillon régénéré depuis le REST (0 écart).
 
 - 28/11/2026 (lot ENC-ES06) : lien ES posé vers *horridus* 40254 (Toxicidad) et *humilis* 40268 (Híbridos), première mention hors introduction, encadré, titres et sources (simulation puis application, 1 remplacement) ; ces espèces ne sont plus « sans page ES ». Brouillon aligné (0 écart).
+- 28/11/2026 (lot ENC-ES07) : liens ES posés vers *laevifolius* 40265 (Taxonomía, hypothèse d'hybride) et *lanatus* 40261 (groupe des espèces à folioles étroites), premières mentions hors introduction, encadré, titres et sources (simulation puis application, 2 remplacements) ; ces espèces ne sont plus « sans page ES ». Brouillon aligné (0 écart).
