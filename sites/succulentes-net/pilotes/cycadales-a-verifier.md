@@ -2979,3 +2979,11 @@ Source : sections « Signalé lors de ZAM-ES01 » à « ZAM-ES18 » (points EN/F
 - **Non liés** : article ES 27314 (jardins italiens, *sclavoi* cité une fois) ; page genre 39595 : mentions du corps (*relictus* dans la liste des espèces EW, *schaijesii* dans la Taxonomía, *sclavoi* dans le paragraphe JZT et la bibliographie) non liées, comme pour les lots précédents.
 - **Page genre 39595** : 5 lignes d'index liées par ce lot ; 55 lignes liées en ligne au contrôle ; brouillon `genre-encephalartos-es.html` aligné (0 écart).
 - **Sources inaccessibles (non contournées)** : POWO, Liste rouge UICN, cites.org non sollicités ; protologue de *schaijesii* (1993, payant) et Hurter & Whitelock 1998, Malaisse et al. 1990, Claassen 1994, Slabbert & Hurter 1994 (revues non libres) non lus ; WLoC, BGCI, Montgomery, RBG Victoria, Jungle Music, LLIFLE, Kew TIPA, Flora of Mozambique, rapport MBZ, Fous de palmiers non relus (lectures EN/FR des 02-26/10) ; pas de PlantZAfrica (espèces hors Afrique du Sud) ; aucune donnée de culture espagnole ou latino-américaine (dit dans les fiches).
+
+## À traiter au bilan ES *Encephalartos* (coordinateur, 28/11/2026)
+
+- **« Salento » ou « Nardò » attribué à un collectionneur du forum Tropicamente.** Douze fiches ES le mentionnent, ainsi que des EN/FR/IT. Les messages relus (#44032, #37580) ne donnent pas la localité du participant (« dalle mie parti »). Elle semble venir du pseudonyme ou du profil, ce que les règles excluent (citations anonymes, sans pseudonyme). Il faut chercher dans les messages publics cités si le participant écrit lui-même cette localité :
+  - sinon, remplacer par « un coleccionista italiano » ou ses équivalents, dans les 4 langues ;
+  - même cas déjà traité pour *lanatus*, où « Pouilles » est devenu « localité non indiquée ».
+- **Wolkberg** : *nubimontanus* le cite comme massif, alors que *dolomiticus* décrit sans les citer les noms formés sur le Wolkberg. Aligner selon la réponse du propriétaire (Q58).
+- **Questions du propriétaire en attente** : Q53 (Kaapsehoop), Q54 (Q47 pour les espèces NT), Q55 (Gorongowe), Q56 (Msinga), Q57 (Ngoye).
