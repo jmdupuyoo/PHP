@@ -21,3 +21,7 @@
 - 02/11/2026 (lot ZAM-ES13) : lien(s) posé(s) vers *Zamia pseudomonticola* ES 39071 (Confusiones posibles) — première occurrence du corps, simulation puis application (replace_in_content ciblé), brouillon aligné (cmpall : identique) ; « sans page ES » retiré.
 - 02/11/2026 (lot ZAM-ES14) : lien(s) posé(s) vers *restrepoi* ES 39126 (Estado de conservación y normativa) — première occurrence du corps, simulation puis application (replace_in_content ciblé, lots de pages), brouillon aligné (cmpall : identique hors sommaire, liens identiques) ; « sans page ES » retiré.
 - 02/11/2026 (lot ZAM-ES15) : lien(s) posé(s) vers *skinneri* ES 39143 (Conos y semillas) — première occurrence du corps, simulation puis application (replace_in_content ciblé, un lot de 36 pages), brouillon aligné (cmpall : identique hors sommaire, liens identiques) ; « sans page ES » retiré.
+
+## Complément du 28/11/2026 (alignement ES sur le nettoyage Zamia EN/FR/IT : Q42, Q44)
+- Lavaud / Cycadales.eu 2023 (Q42, Q44) : Q44 seul : « fuera de los trópicos » → « en clima templado » dans le classement : 1 remplacement(s).
+- Méthode : état en ligne vérifié (REST public = brouillon), simulation puis application (replace_in_content, page 38807), nombres conformes, contrôle REST après application = brouillon, brouillon aligné.

@@ -24,3 +24,7 @@
 
 - 02/11/2026 (lot ZAM-ES12) : lien entrant posé vers *paucifoliolata* 39062 (Taxonomía) (replace_in_content, simulation groupée 21 puis application 21, chaîne unique) ; brouillon aligné ; « sans page ES » mis à jour.
 - 02/11/2026 (lot ZAM-ES14) : lien(s) posé(s) vers *pyrophylla* ES 39135 (Taxonomía), *restrepoi* ES 39126 (Estado de conservación y normativa) — première occurrence du corps, simulation puis application (replace_in_content ciblé, lots de pages), brouillon aligné (cmpall : identique hors sommaire, liens identiques) ; « sans page ES » retiré.
+
+## Complément du 28/11/2026 (alignement ES sur le nettoyage Zamia EN/FR/IT : Q42, Q44)
+- Lavaud / Cycadales.eu 2023 (Q42, Q44) : 22 °C la nuit, 15 °C, 70-90 % retirés ; « fuera de los trópicos » → « en clima templado » ; « Son recomendaciones… » → « Es una clasificación para un grupo de especies… » ; comparaison avec les nuits de Montpellier réduite à « clima europeo demasiado fresco y demasiado seco, incluso en verano » ; annotation de la source Cycadales.eu ramenée au groupe et à la difficulté : 3 remplacement(s).
+- Méthode : état en ligne vérifié (REST public = brouillon), simulation puis application (replace_in_content, page 38733), nombres conformes, contrôle REST après application = brouillon, brouillon aligné.

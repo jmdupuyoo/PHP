@@ -33,3 +33,7 @@
 - Lavaud / Cycadales.eu 2023 : consignes de groupe chiffrées (températures, hygrométrie, substrat, arrosage, comparaison avec Montpellier) retirées des phrases rédigées et des annotations de source ; classement de l'espèce « sous climat tempéré » et données propres à l'espèce conservés : 6 remplacement(s).
 - Species+ (API publique, consultée le 28/11/2026) : ajout signalé dans le texte (noms, note CoP17) : 1 remplacement(s).
 - Méthode : état en ligne vérifié (marqueurs, dry_run), simulation puis application (replace_in_content, page 21795), nombres conformes, brouillon aligné.
+
+## Complément du 28/11/2026 (Species+, après le nettoyage Zamia EN/FR/IT)
+- nom espagnol « camotillo » enregistré par Species+ (API publique, 28/11/2026 ; même nom pour *Zamia sandovalii* et *Zamia oreillyi*, donc non propre à l'espèce) : encadré et Noms communs corrigés (« aucun nom attesté en espagnol » supprimé) ; ligne de source propre Species+ (taxon_concepts/19043) ajoutée après la ligne du genre : 3 remplacement(s).
+- Méthode : état en ligne vérifié (REST public = brouillon), simulation puis application (replace_in_content, page 21795), nombres conformes, contrôle REST après application = brouillon, brouillon aligné.

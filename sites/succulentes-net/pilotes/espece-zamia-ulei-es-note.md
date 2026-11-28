@@ -19,3 +19,7 @@
 - Non repris de l'EN : « reference taken from The World List of Cycads » (devenu « referencia dada por »).
 - FAQ : 7 questions.
 - Sources non relues le 02/11 (lectures EN/FR des 13-24/10) : protologue, Flora de Colombia, Segalla & Calonje 2019, Lindstrom 2024, WLoC, BGCI, Montgomery, Vannini ; Lavaud 2023 d'après la copie `zes09/lavaud.txt`. POWO, Liste rouge UICN : non retentés. Forums ES (InfoJardín, Club de Palmeras) : rien de connu pour l'espèce.
+
+## Complément du 28/11/2026 (alignement ES sur le nettoyage Zamia EN/FR/IT : Q42, Q44)
+- Lavaud / Cycadales.eu 2023 (Q42, Q44) : phrase des nuits de Montpellier (19 °C) retirée ; annotation de source sans « noches de verano en Montpellier » ; climat d'Iquitos gardé : 2 remplacement(s).
+- Méthode : état en ligne vérifié (REST public = brouillon), simulation puis application (replace_in_content, page 39255), nombres conformes, contrôle REST après application = brouillon, brouillon aligné.

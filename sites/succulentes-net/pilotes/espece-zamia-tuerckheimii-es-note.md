@@ -21,3 +21,7 @@
 - FAQ : 8 questions.
 - Sources non relues le 02/11 (lectures EN/FR du 25/10) : protologue (cycad.org), Calonje 2009, Nicolalde-Morejón 2011, Lindstrom 2024, Vannini 2019, WLoC, BGCI, Montgomery, Garden Explorer, Trebrown ; Lavaud 2023 d'après `zes09/lavaud.txt`. POWO, Liste rouge UICN : non retentés. Forums ES : rien de connu.
 - 02/11/2026 (lot ZAM-ES18) : lien(s) ES entrant(s) posé(s) vers *variegata* 39345 (Confusiones posibles) (première mention du corps ; simulation puis application, 1 par espèce) ; brouillon aligné (cmpall : identique hors sommaire, liens identiques) ; « sans page ES » retiré pour ces espèces.
+
+## Complément du 28/11/2026 (alignement ES sur le nettoyage Zamia EN/FR/IT : Q42, Q44)
+- Lavaud / Cycadales.eu 2023 (Q42, Q44) : nuits de Montpellier (19 °C) réduites à « las noches de verano del sur de Francia son algo demasiado frescas para este grupo » ; Trebrown : « noches cálidas que exige su grupo » → « clasificación «difícil» de su grupo » ; annotation de source sans « noches de verano en Montpellier » ; Cubilquitz non touché : 3 remplacement(s).
+- Méthode : état en ligne vérifié (REST public = brouillon), simulation puis application (replace_in_content, page 39277), nombres conformes, contrôle REST après application = brouillon, brouillon aligné.

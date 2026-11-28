@@ -19,3 +19,7 @@
 - 02/11/2026 (lot parallèle ZAM-ES15) : lien posé par ZAM-ES15 vers *skinneri* 39143 (Taxonomía, « la "Zamia skinneri" de Panamá ») ; brouillon déjà aligné par ce lot (cmpall : identique hors sommaire). Reste sans page ES : aucune (espèces désormais liées, voir la ligne ZAM-ES18).
 - Sources non relues le 02/11 (lectures EN/FR des 11-24/10) : Flora de Colombia, Dodson, Linden, Gymnosperm Database (page de contrôle par cookie le 13/10, non contournée ; copie du 11/10), Lindstrom, BGCI, Montgomery, forums. POWO, Liste rouge UICN : non retentés (Cloudflare). Forums ES (InfoJardín, Club de Palmeras) : rien de connu pour l'espèce.
 - 02/11/2026 (lot ZAM-ES18) : lien(s) ES entrant(s) posé(s) vers *wallisii* 39393 (Confusiones posibles) (première mention du corps ; simulation puis application, 1 par espèce) ; brouillon aligné (cmpall : identique hors sommaire, liens identiques) ; « sans page ES » retiré pour ces espèces.
+
+## Complément du 28/11/2026 (alignement ES sur le nettoyage Zamia EN/FR/IT : Q42, Q44)
+- Lavaud / Cycadales.eu 2023 (Q42, Q44) : phrase des nuits de Montpellier (19 °C) retirée ; annotation de source sans la comparaison avec Montpellier : 2 remplacement(s).
+- Méthode : état en ligne vérifié (REST public = brouillon), simulation puis application (replace_in_content, page 39140), nombres conformes, contrôle REST après application = brouillon, brouillon aligné.

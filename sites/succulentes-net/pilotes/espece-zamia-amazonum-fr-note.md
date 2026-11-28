@@ -22,3 +22,7 @@
 ## Complément du 28/11/2026 (nettoyage résiduel Zamia EN/FR/IT, suite)
 - Species+ (API publique, consultée le 28/11/2026) : ajout signalé dans le texte (noms, note CoP17) : 2 remplacement(s).
 - Méthode : état en ligne vérifié (marqueurs, dry_run), simulation puis application (replace_in_content, page 22275), nombres conformes, brouillon aligné.
+
+## Complément du 28/11/2026 (Species+, après le nettoyage Zamia EN/FR/IT)
+- ligne de source propre Species+ (taxon_concepts/20297) ajoutée après la ligne du genre : annexe II, UE B, noms espagnols « rabo de raya », « quiripa », « yuca de monte » (API publique, 28/11/2026) : 1 remplacement(s).
+- Méthode : état en ligne vérifié (REST public = brouillon), simulation puis application (replace_in_content, page 22275), nombres conformes, contrôle REST après application = brouillon, brouillon aligné.

@@ -43,3 +43,7 @@
 - notes de travail en prose (« could not be consulted », « n'a pas pu être consulté », « non consultato »…) retirées ou reformulées ; celles qui expliquent l'absence d'une donnée sont gardées : 1 remplacement(s).
 - Species+ (API publique, consultée le 28/11/2026) : ajout signalé dans le texte (noms, note CoP17) : 2 remplacement(s).
 - Méthode : état en ligne vérifié (marqueurs, dry_run), simulation puis application (replace_in_content, page 20410), nombres conformes, brouillon aligné.
+
+## Complément du 28/11/2026 (Species+, après le nettoyage Zamia EN/FR/IT)
+- ligne de source propre Species+ (taxon_concepts/16765) ajoutée après la ligne du genre : annexe II, UE B, nom espagnol « mauro », nom portugais « sagueiro da terra » (API publique, 28/11/2026) : 1 remplacement(s).
+- Méthode : état en ligne vérifié (REST public = brouillon), simulation puis application (replace_in_content, page 20410), nombres conformes, contrôle REST après application = brouillon, brouillon aligné.

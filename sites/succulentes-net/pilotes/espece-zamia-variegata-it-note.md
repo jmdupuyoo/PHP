@@ -69,3 +69,7 @@
 - notes de travail en prose (« could not be consulted », « n'a pas pu être consulté », « non consultato »…) retirées ou reformulées ; celles qui expliquent l'absence d'une donnée sont gardées : 1 remplacement(s).
 - Species+ (API publique, consultée le 28/11/2026) : ajout signalé dans le texte (noms, note CoP17) : 1 remplacement(s).
 - Méthode : état en ligne vérifié (marqueurs, dry_run), simulation puis application (replace_in_content, page 28395), nombres conformes, brouillon aligné.
+
+## Complément du 28/11/2026 (Species+, après le nettoyage Zamia EN/FR/IT)
+- nom espagnol « camotillo » enregistré par Species+ (API publique, 28/11/2026 ; même nom pour *Zamia sandovalii* et *Zamia oreillyi*, donc non propre à l'espèce) : encadré et Noms communs corrigés (« aucun nom attesté en espagnol » supprimé) ; ligne de source propre Species+ (taxon_concepts/19043) ajoutée après la ligne du genre : 3 remplacement(s).
+- Méthode : état en ligne vérifié (REST public = brouillon), simulation puis application (replace_in_content, page 28395), nombres conformes, contrôle REST après application = brouillon, brouillon aligné.

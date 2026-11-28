@@ -20,3 +20,7 @@
 - 02/11/2026 (ZAM-ES11) : lien(s) posé(s) vers *Zamia obliqua* ES 39004 (« …un registro de Zamia obliqua »), première occurrence hors introduction, encadré, titres et sources ; « sans page ES » retiré ; replace_in_content limité aux id (simulation groupée 23 remplacements sur 16 pages = attendu, puis application) ; brouillon aligné, cmpall : texte et liens identiques.
 - 02/11/2026 (lot ZAM-ES13) : lien(s) posé(s) vers *Zamia pseudomonticola* ES 39071 (Híbridos) — première occurrence du corps, simulation puis application (replace_in_content ciblé), brouillon aligné (cmpall : identique) ; « sans page ES » retiré.
 - 02/11/2026 (lot ZAM-ES14) : lien(s) posé(s) vers *restrepoi* ES 39126 (Estado de conservación y normativa) — première occurrence du corps, simulation puis application (replace_in_content ciblé, lots de pages), brouillon aligné (cmpall : identique hors sommaire, liens identiques) ; « sans page ES » retiré.
+
+## Complément du 28/11/2026 (alignement ES sur le nettoyage Zamia EN/FR/IT : Q42, Q44)
+- Lavaud / Cycadales.eu 2023 (Q42, Q44) : Q44 seul : « fuera de los trópicos » → « en clima templado » dans le classement : 1 remplacement(s).
+- Méthode : état en ligne vérifié (REST public = brouillon), simulation puis application (replace_in_content, page 38793), nombres conformes, contrôle REST après application = brouillon, brouillon aligné.

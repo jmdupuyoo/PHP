@@ -26,3 +26,7 @@
 - 02/11/2026 (lot ZAM-ES17) : lien(s) ES entrant(s) posé(s) vers *tolimensis* 39270 (Cultivo de Zamia encephalartoides) (première mention du corps ; simulation puis application, 1 par espèce) ; brouillon aligné (cmpall : identique hors sommaire, liens identiques) ; « sans page ES » retiré pour ces espèces.
 
 - 02/11/2026 (bilan *Zamia* ES, lot ZAM-ES18) : équivalent °C ajouté à une zone USDA citée sans conversion (« una clasificación en la zona USDA 10a (mínima media anual de −1,1 a 1,7 °C), propia y comercial… ») ; simulation puis application (1) ; brouillon aligné.
+
+## Complément du 28/11/2026 (alignement ES sur le nettoyage Zamia EN/FR/IT : Q42, Q44)
+- Lavaud / Cycadales.eu 2023 (Q42, Q44) : « como aconseja el vivero francés para su grupo » retiré (En maceta), comme l'EN ; mise en garde non chiffrée sur la pourriture (Plagas) gardée : 1 remplacement(s).
+- Méthode : état en ligne vérifié (REST public = brouillon), simulation puis application (replace_in_content, page 38761), nombres conformes, contrôle REST après application = brouillon, brouillon aligné.
