@@ -21,3 +21,4 @@
 
 - 28/11/2026 (lot ENC-ES06) : lien ES posé vers *horridus* 40254 (Toxicidad) et *kisambo* 40243 (Confusiones), première mention hors introduction, encadré, titres et sources (simulation puis application, 1 remplacement) ; ces espèces ne sont plus « sans page ES ». Brouillon aligné (0 écart).
 - 28/11/2026 (lot ENC-ES08) : lien ES posé vers *manikensis* 40257 (Confusiones, puce de comparaison), simulation puis application, 1 remplacement ; *manikensis* n'est plus « sans page ES ». Brouillon aligné (texte identique au REST).
+- 28/11/2026 (lot ENC-ES11) : lien ES posé vers *sclavoi* 40286 (Rusticidad, liste du collectionneur du Salento), première mention hors introduction, encadré, titres et sources (simulation puis application, 1 remplacement) ; l'espèce n'est plus « sans page ES ». Brouillon aligné (texte identique au REST).
