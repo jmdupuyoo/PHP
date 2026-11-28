@@ -15,3 +15,5 @@
 - Liens sortants (200) : genre 39595 ; « Lee también » (3). *septentrionalis*, *horridus* : pas de page ES (non liés).
 - Liens entrants : index 39595 (ligne liée, simulation 1 puis application 1) ; aucune autre fiche ES ne cite l'espèce.
 - Points douteux (exposés) : année de Miquel (1851 dans les références WLoC / 1868) ; catégories UICN des sous-espèces (évaluées en 2022, « non évaluées » selon WLoC) ; hauteur du tronc de la subsp. *barteri* (~30 cm d'après la littérature citée par Newton ; coquille « 30 m » de Melville).
+
+- 28/11/2026 (lot ENC-ES06) : lien ES posé vers *horridus* 40254 (Toxicidad), première mention hors introduction, encadré, titres et sources (simulation puis application, 1 remplacement) ; ces espèces ne sont plus « sans page ES ». Brouillon aligné (0 écart).

@@ -28,3 +28,7 @@
 - noms et usages selon la Flora de la República de Cuba (liste des noms rendue à Z. angustifolia ; amidon, mort-aux-rats) : 3 remplacement(s).
 - Cycadales.eu/Lavaud 2023 : liste de consignes du groupe supprimée, classement « sous climat tempéré » conservé : 2 remplacement(s).
 - Méthode : simulation puis application (replace_in_content, page 21774), REST contrôlé = brouillon, brouillon aligné.
+
+## Complément du 28/11/2026 (nettoyage résiduel Zamia EN/FR/IT, suite)
+- Lavaud / Cycadales.eu 2023 : consignes de groupe chiffrées (températures, hygrométrie, substrat, arrosage, comparaison avec Montpellier) retirées des phrases rédigées et des annotations de source ; classement de l'espèce « sous climat tempéré » et données propres à l'espèce conservés : 3 remplacement(s).
+- Méthode : état en ligne vérifié (marqueurs, dry_run), simulation puis application (replace_in_content, page 21774), nombres conformes, brouillon aligné.

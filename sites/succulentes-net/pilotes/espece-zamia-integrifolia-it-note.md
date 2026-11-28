@@ -31,3 +31,7 @@
 - annotations de bibliographie (notes de travail : « Crossref », « catégorie non vérifiée », DOI vérifié, accès payant…) retirées : 1 remplacement(s).
 - noms vernaculaires attestés par Species+ / notes CoP17 (ex-synonymies) : 2 remplacement(s).
 - Méthode : simulation puis application (replace_in_content, page 28030), REST contrôlé = brouillon, brouillon aligné.
+
+## Complément du 28/11/2026 (nettoyage résiduel Zamia EN/FR/IT, suite)
+- Species+ (API publique, consultée le 28/11/2026) : ajout signalé dans le texte (noms, note CoP17) : 1 remplacement(s).
+- Méthode : état en ligne vérifié (marqueurs, dry_run), simulation puis application (replace_in_content, page 28030), nombres conformes, brouillon aligné.

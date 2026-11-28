@@ -33,3 +33,8 @@
 - localités Q47 ramenées au municipio/province (alignement sur la page ES) : 1 remplacement(s).
 - Cycadales.eu/Lavaud 2023 : liste de consignes du groupe supprimée, classement « sous climat tempéré » conservé : 2 remplacement(s).
 - Méthode : simulation puis application (replace_in_content, page 29497), REST contrôlé = brouillon, brouillon aligné.
+
+## Complément du 28/11/2026 (nettoyage résiduel Zamia EN/FR/IT, suite)
+- Lavaud / Cycadales.eu 2023 : consignes de groupe chiffrées (températures, hygrométrie, substrat, arrosage, comparaison avec Montpellier) retirées des phrases rédigées et des annotations de source ; classement de l'espèce « sous climat tempéré » et données propres à l'espèce conservés : 3 remplacement(s).
+- notes de travail en prose (« could not be consulted », « n'a pas pu être consulté », « non consultato »…) retirées ou reformulées ; celles qui expliquent l'absence d'une donnée sont gardées : 1 remplacement(s).
+- Méthode : état en ligne vérifié (marqueurs, dry_run), simulation puis application (replace_in_content, page 29497), nombres conformes, brouillon aligné. Une partie (paquet b01) a été appliquée le 03/11, vérifiée en ligne le 28/11.

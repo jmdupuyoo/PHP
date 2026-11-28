@@ -19,3 +19,7 @@
 ## Retouche du 25/10/2026 (lot ZAM15)
 
 - Notes de travail visibles retirées et source du forum Fous de palmiers remplacée par le message p=319650 (23/02/2014) ; Taxonomie alignée sur la lecture exacte de Lindstrom et al. 2024 (sœur du reste du sous-clade III-A ; petit groupe avec *oreillyi*, *standleyi*, *sandovalii* dans les arbres par concaténation ; plus de conclusion propre sur le « clade purpurea ») ; Hybrides corrigés (hybrides artificiels *purpurea* « Smooth » × *splendens* et *spartea* × *purpurea* proposés par Cycadales.eu, fiches produits lues le 25/10) avec ligne de source. Simulation puis application (FR 7 + 2, IT 10 + 2) ; brouillon aligné. Page EN créée : 32534.
+
+## Complément du 28/11/2026 (nettoyage résiduel Zamia EN/FR/IT, suite)
+- Lavaud / Cycadales.eu 2023 : consignes de groupe chiffrées (températures, hygrométrie, substrat, arrosage, comparaison avec Montpellier) retirées des phrases rédigées et des annotations de source ; classement de l'espèce « sous climat tempéré » et données propres à l'espèce conservés : 4 remplacement(s).
+- Méthode : état en ligne vérifié (marqueurs, dry_run), simulation puis application (replace_in_content, page 22349), nombres conformes, brouillon aligné.

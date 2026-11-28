@@ -14,3 +14,5 @@
 - Liens sortants (200) : genre 39595 ; *altensteinii* 39679 (Confusiones, posé après création) ; « Lee también » (3). *lebomboensis*, *msinganus*, *natalensis*, *senticosus*, *horridus* : pas de page ES (non liés, à lier par les lots ENC-ES07/08/09/12/06).
 - Liens entrants : aucune fiche ES *Cycas*/*Zamia* ne cite l'espèce ; index 39595 lié.
 - Points douteux (exposés, repris de l'EN) : taille des cônes mâles 29-33 (-38) cm (Vorster) contre 22-38 cm (PlantZAfrica) ; phénologie (Vorster / PlantZAfrica) ; croissance « rapide » (PlantZAfrica) contre « modérée » (Jungle Music) ; population (centaines en 1990, ~600 adultes en 2012, 150-250 selon PlantZAfrica).
+
+- 28/11/2026 (lot ENC-ES06) : lien ES posé vers *horridus* 40254 (Toxicidad), première mention hors introduction, encadré, titres et sources (simulation puis application, 1 remplacement) ; ces espèces ne sont plus « sans page ES ». Brouillon aligné (0 écart).

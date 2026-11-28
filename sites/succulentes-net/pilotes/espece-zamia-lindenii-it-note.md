@@ -39,3 +39,7 @@
 - localités Q47 ramenées au municipio/province (alignement sur la page ES) : 3 remplacement(s).
 - noms vernaculaires attestés par Species+ / notes CoP17 (ex-synonymies) : 1 remplacement(s).
 - Méthode : simulation puis application (replace_in_content, page 28120), REST contrôlé = brouillon, brouillon aligné.
+
+## Complément du 28/11/2026 (nettoyage résiduel Zamia EN/FR/IT, suite)
+- notes de travail en prose (« could not be consulted », « n'a pas pu être consulté », « non consultato »…) retirées ou reformulées ; celles qui expliquent l'absence d'une donnée sont gardées : 1 remplacement(s).
+- Méthode : état en ligne vérifié (marqueurs, dry_run), simulation puis application (replace_in_content, page 28120), nombres conformes, brouillon aligné.

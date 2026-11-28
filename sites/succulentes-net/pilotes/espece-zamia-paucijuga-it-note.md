@@ -32,3 +32,7 @@
 
 ## Retouche del 25/10/2026 (lot ZAM14)
 - 18 remplacements (simulation puis application) : « fonti consultate » ×3, « non è stato possibile consultare », « non ha potuto essere verificato » (NOM-059), « consultate » ×2, « non è stata trovata / non è stato trovato » reformulés ; ajouts : protologue (copie cycad.org), WCVP, Lindstrom 2024, altitudine (2014, 2026), NOM-059 « Pr », Jungle Music, BGCI, Montgomery ; « pianta giovane » corrigé. Brouillon aligné.
+
+## Complément du 28/11/2026 (nettoyage résiduel Zamia EN/FR/IT, suite)
+- Lavaud / Cycadales.eu 2023 : consignes de groupe chiffrées (températures, hygrométrie, substrat, arrosage, comparaison avec Montpellier) retirées des phrases rédigées et des annotations de source ; classement de l'espèce « sous climat tempéré » et données propres à l'espèce conservés : 4 remplacement(s).
+- Méthode : état en ligne vérifié (marqueurs, dry_run), simulation puis application (replace_in_content, page 28181), nombres conformes, brouillon aligné.

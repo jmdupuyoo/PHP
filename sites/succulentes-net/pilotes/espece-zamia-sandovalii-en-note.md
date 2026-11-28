@@ -26,3 +26,7 @@
 - localités Q47 ramenées au municipio/province (alignement sur la page ES) : 7 remplacement(s).
 - SEO Rank Math (titre et/ou méta) sans localité précise (Q47).
 - Méthode : simulation puis application (replace_in_content, page 32740), REST contrôlé = brouillon, brouillon aligné.
+
+## Complément du 28/11/2026 (nettoyage résiduel Zamia EN/FR/IT, suite)
+- Lavaud / Cycadales.eu 2023 : consignes de groupe chiffrées (températures, hygrométrie, substrat, arrosage, comparaison avec Montpellier) retirées des phrases rédigées et des annotations de source ; classement de l'espèce « sous climat tempéré » et données propres à l'espèce conservés : 5 remplacement(s).
+- Méthode : état en ligne vérifié (marqueurs, dry_run), simulation puis application (replace_in_content, page 32740), nombres conformes, brouillon aligné.

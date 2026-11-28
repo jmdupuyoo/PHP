@@ -15,3 +15,5 @@
 - Liens sortants (200) : genre 39595 ; « Lee también » (3). *villosus*, *umbeluziensis*, *horridus* : pas de page ES.
 - Liens entrants : aucune fiche ES *Cycas*/*Zamia* ne cite l'espèce ; index 39595.
 - Points douteux (exposés) : répartition Esuatini (Vorster, PlantZAfrica) + Mozambique (WLoC) + Afrique du Sud (Species+) ; folioles « à 180° » (PlantZAfrica) / « presque dans un même plan » (Vorster).
+
+- 28/11/2026 (lot ENC-ES06) : lien ES posé vers *horridus* 40254 (Toxicidad), première mention hors introduction, encadré, titres et sources (simulation puis application, 1 remplacement) ; ces espèces ne sont plus « sans page ES ». Brouillon aligné (0 écart).

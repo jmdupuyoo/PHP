@@ -16,3 +16,5 @@
 - Liens sortants (200) : genre 39595 ; « Lee también » (3). *umbeluziensis*, *villosus*, *ngoyanus*, *msinganus*, *natalensis*, *horridus* : pas de page ES.
 - Liens entrants : index 39595 (simulation 1 puis application 1) ; aucune autre fiche ES ne cite l'espèce.
 - Points douteux (exposés) : date du type (23/02/1954 selon WLoC contre découverte en 1970 selon le protologue) ; dents des folioles (protologue 1-2 / PlantZAfrica : absentes chez l'adulte) ; cônes femelles 30-35 cm (protologue) / 30-38 cm (PlantZAfrica).
+
+- 28/11/2026 (lot ENC-ES06) : lien ES posé vers *horridus* 40254 (Toxicidad), première mention hors introduction, encadré, titres et sources (simulation puis application, 1 remplacement) ; ces espèces ne sont plus « sans page ES ». Brouillon aligné (0 écart).

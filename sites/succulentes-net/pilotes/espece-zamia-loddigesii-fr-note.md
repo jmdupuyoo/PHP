@@ -12,3 +12,7 @@
 - SEO Rank Math : titre « Zamia loddigesii : cycadale mexicaine, teocintle et maïs » (56 car.) ; meta 150 car. ; mot-clé `zamia loddigesii`.
 - Vérifications : URL 200 ; aucun commentaire de bloc visible ; 118 blocs appariés ; texte rendu identique au brouillon `pilotes/espece-zamia-loddigesii-fr.html`, même séquence de liens (verify.py) ; environ 3 900 mots.
 - Points douteux : Pérez-Farrera et al. 2016 et « étude de 2023 » sur *katzeriana* cités d'après la fiche IT, sans référence complète ; Stevenson & Sabato 1986 non consulté ; titre de Limón 2016 conservé tel quel (« *Z. prasina* », abréviation d'origine) ; Messine/Palerme : identification de 2009 non vérifiable.
+
+## Complément du 28/11/2026 (nettoyage résiduel Zamia EN/FR/IT, suite)
+- Lavaud / Cycadales.eu 2023 : consignes de groupe chiffrées (températures, hygrométrie, substrat, arrosage, comparaison avec Montpellier) retirées des phrases rédigées et des annotations de source ; classement de l'espèce « sous climat tempéré » et données propres à l'espèce conservés : 5 remplacement(s).
+- Méthode : état en ligne vérifié (marqueurs, dry_run), simulation puis application (replace_in_content, page 21664), nombres conformes, brouillon aligné.

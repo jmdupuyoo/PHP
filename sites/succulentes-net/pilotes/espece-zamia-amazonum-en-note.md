@@ -40,3 +40,8 @@
 - annotations de bibliographie (notes de travail : « Crossref », « catégorie non vérifiée », DOI vérifié, accès payant…) retirées : 1 remplacement(s).
 - Species+ : fiche propre de l'espèce (au lieu de « couverte par le genre ») et annotation de source : 1 remplacement(s).
 - Méthode : simulation puis application (replace_in_content, page 20459), REST contrôlé = brouillon, brouillon aligné.
+
+## Complément du 28/11/2026 (nettoyage résiduel Zamia EN/FR/IT, suite)
+- notes de travail en prose (« could not be consulted », « n'a pas pu être consulté », « non consultato »…) retirées ou reformulées ; celles qui expliquent l'absence d'une donnée sont gardées : 1 remplacement(s).
+- Species+ (API publique, consultée le 28/11/2026) : ajout signalé dans le texte (noms, note CoP17) : 2 remplacement(s).
+- Méthode : état en ligne vérifié (marqueurs, dry_run), simulation puis application (replace_in_content, page 20459), nombres conformes, brouillon aligné.

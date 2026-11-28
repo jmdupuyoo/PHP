@@ -14,3 +14,5 @@
 - Liens sortants (200) : genre, *Cycas revoluta* 24488, « Lee también » (2). Sans page ES : *poggei*, *marunguensis*, *schmitzii*, *schaijesii*, *sclavoi*, *woodii*, *horridus*.
 - Liens entrants : index 39595 (simulation 1, application 1). Aucune autre page ES ne cite l'espèce.
 - Points douteux : année 1992/1993 (WLoC) ; « Crosiers »/« Croisiers » ; cônes femelles inconnus ; Turner 1995 non lu (revue réservée aux membres).
+
+- 28/11/2026 (lot ENC-ES06) : lien ES posé vers *horridus* 40254 (Toxicidad), première mention hors introduction, encadré, titres et sources (simulation puis application, 1 remplacement) ; ces espèces ne sont plus « sans page ES ». Brouillon aligné (0 écart).

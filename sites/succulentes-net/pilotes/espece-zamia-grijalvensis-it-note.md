@@ -33,3 +33,7 @@
 - Contrôles : URL 200 (UA Chrome et curl), `<title>` SEO inchangé, hreflang fr/it, blocs 102/102, aucun commentaire visible, liens internes IT en 200, aucun lien vers une page FR ; brouillon `espece-zamia-grijalvensis-it.html` aligné (texte rendu identique hors sommaire). SEO inchangé (toujours exact). Index 11879 conforme (CR, 2022). Rien commité.
 
 - **Retouche 25/10/2026 (ZAM08)** : notes de travail visibles retirées (« sources consultées », phylogénie « consultée », retour « non trouvé » / « ricerche sul web ») ; Repères internationaux / Riferimenti internazionali remplis avec BGCI (Xalapa seulement) et Montgomery (aucune accession), sources ajoutées. Simulation puis application ; brouillon aligné. Page EN 32054 créée et liée.
+
+## Complément du 28/11/2026 (nettoyage résiduel Zamia EN/FR/IT, suite)
+- Lavaud / Cycadales.eu 2023 : consignes de groupe chiffrées (températures, hygrométrie, substrat, arrosage, comparaison avec Montpellier) retirées des phrases rédigées et des annotations de source ; classement de l'espèce « sous climat tempéré » et données propres à l'espèce conservés : 3 remplacement(s).
+- Méthode : état en ligne vérifié (marqueurs, dry_run), simulation puis application (replace_in_content, page 28074), nombres conformes, brouillon aligné. Une partie (paquet b01) a été appliquée le 03/11, vérifiée en ligne le 28/11.

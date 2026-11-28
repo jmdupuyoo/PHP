@@ -17,3 +17,5 @@
 - Liens sortants (200) : genre 39595 ; *Zamia* 38672 (Taxonomía) ; *arenarius* 39722 (Híbridos, posé après création) ; « Lee también » (3). *trispinosus*, *villosus*, *latifrons*, *natalensis*, *lebomboensis*, *longifolius*, *woodii*, *horridus* : pas de page ES.
 - Liens entrants : page ordre ES 23482 (Europa, Kew : première mention du corps) ; *aemulans* 39597, *arenarius* 39722, *afer* 39599 (lot) ; index 39595.
 - Points douteux : cône unique de 1819 et croissance de 2,5 cm/an (Live Science seulement) ; retours du Roussillon parfois contradictoires ; Carqueiranne sans date d'hiver ; Juniper Level sans âge ni taille des plantes.
+
+- 28/11/2026 (lot ENC-ES06) : lien ES posé vers *horridus* 40254 (Toxicidad), première mention hors introduction, encadré, titres et sources (simulation puis application, 1 remplacement) ; ces espèces ne sont plus « sans page ES ». Brouillon aligné (0 écart).

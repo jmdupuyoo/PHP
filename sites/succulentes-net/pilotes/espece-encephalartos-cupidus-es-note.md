@@ -17,3 +17,5 @@
 
 ## 28/11/2026 (lot ENC-ES04)
 - Lien(s) ES entrant(s) posé(s) : *dyerianus* 39912 (replace_in_content limité aux ids, simulation puis application, 1 remplacement par lien) ; brouillon aligné.
+
+- 28/11/2026 (lot ENC-ES06) : lien ES posé vers *horridus* 40254 (Toxicidad) et *inopinus* 40278 (Etimología), première mention hors introduction, encadré, titres et sources (simulation puis application, 1 remplacement) ; ces espèces ne sont plus « sans page ES ». Brouillon aligné (0 écart).
