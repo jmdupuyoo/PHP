@@ -20,3 +20,4 @@
 
 - 28/11/2026 (lot ENC-ES06) : lien ES posé vers *horridus* 40254 (Toxicidad), première mention hors introduction, encadré, titres et sources (simulation puis application, 1 remplacement) ; ces espèces ne sont plus « sans page ES ». Brouillon aligné (0 écart).
 - 28/11/2026 (lot ENC-ES07) : liens ES posés vers *latifrons* 40256 (Híbridos) et *lebomboensis* 40262 (Confusiones), premières mentions hors introduction, encadré, titres et sources (simulation puis application, 2 remplacements) ; ces espèces ne sont plus « sans page ES ». Brouillon aligné (0 écart).
+- 28/11/2026 (lot ENC-ES08) : lien ES posé vers *longifolius* 40280 (Confusiones, « pariente próxima según Dyer »), première mention hors introduction, encadré, titres et sources (simulation puis application, 1 remplacement) ; *longifolius* n'est plus « sans page ES ». Brouillon aligné (texte identique au REST).

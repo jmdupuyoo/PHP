@@ -23,3 +23,4 @@
 
 - 28/11/2026 (lot ENC-ES06) : lien ES posé vers *horridus* 40254 (Etimología, première mention), première mention hors introduction, encadré, titres et sources (simulation puis application, 1 remplacement) ; ces espèces ne sont plus « sans page ES ». Brouillon aligné (0 écart).
 - 28/11/2026 (lot ENC-ES07) : liens ES posés vers *lanatus* 40261 et *laevifolius* 40265 (même phrase, comparaison avec les espèces à feuilles fines), simulation puis application, 1 remplacement ; ces espèces ne sont plus « sans page ES ». Brouillon aligné (0 écart).
+- 28/11/2026 (lot ENC-ES08) : liens ES posés vers *lehmannii* 40283 (Taxonomía) et *longifolius* 40280 (Etimología e historia), premières mentions hors introduction, encadré, titres et sources (simulation puis application, 2 remplacements) ; ces espèces ne sont plus « sans page ES ». Brouillon aligné (texte identique au REST).

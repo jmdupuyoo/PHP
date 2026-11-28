@@ -22,3 +22,4 @@
 - 28/11/2026 (lot ENC-ES05) : lien vers *Encephalartos gratus* 40247 posé (Taxonomía, « más general, con … »), simulation 1 / application 1 ; *gratus* n'est plus « sans page ES ». Brouillon régénéré depuis le REST (0 écart).
 
 - 28/11/2026 (lot ENC-ES06) : lien ES posé vers *horridus* 40254 (Toxicidad), première mention hors introduction, encadré, titres et sources (simulation puis application, 1 remplacement) ; ces espèces ne sont plus « sans page ES ». Brouillon aligné (0 écart).
+- 28/11/2026 (lot ENC-ES08) : lien ES posé vers *manikensis* 40257 (Confusiones, « complejo de *Encephalartos manikensis* » ; la mention de l'encadré n'est pas liée), simulation puis application, 1 remplacement ; *manikensis* n'est plus « sans page ES ». Brouillon aligné (texte identique au REST).
