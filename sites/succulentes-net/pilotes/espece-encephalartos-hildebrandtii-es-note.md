@@ -1,0 +1,15 @@
+# Note — *Encephalartos hildebrandtii* (ES 40251), https://succulentes.net/es/orden-cycadales/encephalartos/hildebrandtii/
+
+## Reprise du 28/11/2026 (lot ENC-ES05, mode R de fait)
+- État trouvé en ligne le 28/11 : page ES **40251** déjà publiée le 08/11/2026 18:50 (création groupée hors lot ; parent 39595, slug `hildebrandtii`, groupe FR 12423 / IT 27958 / EN 16653 correct), **sans SEO** et non conforme (traduction de la FR, Species+ « 20 de octubre », cadre national). Révisions WordPress conservées. Ne pas confondre avec *Moringa hildebrandtii* ES 41130 (même slug, autre parent).
+- **Réécriture complète du contenu** (update_content) d'après l'EN 16653, la FR 12423 et leurs notes.
+- SEO : « Encephalartos hildebrandtii: la cícada de Mombasa (Kenia) » (57 ; premier essai à 49 corrigé) ; meta 152 ; mot-clé « Encephalartos hildebrandtii » ; `<title>` vérifié. ≈ 5 300 mots. Hreflang vérifiés.
+- Species+ (API, 24942, 28/11) : I, UE A, avis SRG Afrique du Sud favorable ≤ 7 cm (20/06/2011), défavorable > 7 cm (07/02/2013) ; pas de consultation SRG 109 listée ; décisions Mozambique (famille *Zamiaceae*) non en vigueur ; noms « Mombasa cycad », « Msapo, Mtsapu » ; synonyme *Zamia hildebrandtii*.
+- UICN : LC (Luke & Bösenberg, évaluation du 13/03/2020 publiée en 2024-1 ; Crossref/GBIF d'après l'EN) ; WLoC cite encore 2010.
+- Toxicité : formule des genres autres que *Cycas* ; pas de BMAA. Pépiniériste nommé : Jungle Music. Lavaud, Wikipédia : non. JZT : aucune observation (dit).
+- Localités : espèce LC (Q47 non applicable), localités de Prain gardées (Mombasa, Rabai, Tanga, Bagamoyo, Dar es Salaam, Usambara, Zanzíbar). **Retirés** : Mpanga (rivière et chutes, seule localité de *whitelockii*, CR) → « unas plantas del oeste de Uganda… en ese mismo sector » ; Mathews Range (→ « norte de Kenia »).
+- Forums gardés (datés, anonymes) : Var 2009/2012, Néoules 2019, Pologne 2010-2015, Poznań 2009, Dublin 2010, Ain/Hérault 2010-2011, Salento 2008 (expérience propre) et 2009 (−1 °C), Zanzibar 2011 (graines). **Non repris** : conseil général de germination (Salento 2011, 12-18 mois). °F retirés ; nom d'Engler gardé en anglais (« East African sago palm »).
+- Liens sortants (200) : genre, *kisambo* 40243, *equatorialis* 39929, *laurentianus* 40238, *gratus* 40247, *villosus* 40275, *septentrionalis* 40281, *tegulaneus* 40253, *whitelockii* 40260, *sclavoi* 40286, *arenarius* 39722, *bubalinus* 39812, *horridus* 40254, « Lee también » (3).
+- Liens entrants : index 39595 (28/11) ; *bubalinus* 39812 (Confusiones, 28/11) ; déjà liée depuis *ferox*, *sclavoi*, *manikensis*, *kisambo*, *tegulaneus*, *laurentianus*, *ituriensis*, *poggei*, *villosus*, *whitelockii*, *equatorialis*. Article de blog ES 27314 (jardines Italia) : une mention non liée (article de blog, à décider comme pour *cycadifolius*).
+- Brouillon `espece-encephalartos-hildebrandtii-es.html` = REST converti, identique au texte en ligne (0 écart).
+- Points douteux (exposés) : Mozambique (Species+ oui, WLoC non, Flora of Mozambique douteuse) ; rattachement des plantes ougandaises à *whitelockii* (déduction) ; couleur des cônes Melville / Jungle Music.
