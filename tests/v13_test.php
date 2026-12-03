@@ -159,6 +159,21 @@ ok( 'ok' === $v( 'Domaine des Peyriès', 'Les ruchers du sud-ouest, stages. ' . 
 ok( 'ok' === $v( 'Accueil', '', PMCPP_Links::keywords( 'Union apicole 70' ) ), 'page sans texte (site JavaScript) : pas de faux hors_sujet' );
 ok( in_array( 'api82', PMCPP_Links::keywords( 'API82 - Association apicole de Tarn-et-Garonne' ), true ), 'mots-clés : sigle avec chiffres retenu' );
 
+/* 4 bis. Version 1.3.1 : pages lourdes et erreurs serveur affichées */
+$wix  = '<html><head><title>Accueil | apiculture berloz</title><script>' . str_repeat( 'var a="x";', 40000 ) . '</script><style>' . str_repeat( '.c{}', 20000 ) . '</style></head><body><svg><path d="' . str_repeat( 'M0 0', 10000 ) . '"/></svg><p>Les Divines Abeilles ASBL. ' . $long . '</p></body></html>';
+$slim = PMCPP_Links::slim_body( $wix );
+ok( strlen( $wix ) > 500000 && strlen( $slim ) < 5000 && false !== strpos( $slim, 'Divines Abeilles' ) && false !== strpos( $slim, '<title>' ), 'slim_body : scripts, styles et SVG retirés, texte et titre gardés (' . strlen( $slim ) . ' octets)' );
+$wv = $m->invoke( null, 'https://apicultureberloz.wixsite.com/apicultureberloz', array( 'status' => 200, 'final_url' => '', 'body' => $slim, 'redirects' => 0 ), PMCPP_Links::keywords( 'Les Divines Abeilles Asbl' ) );
+ok( 'ok' === $wv['verdict'], 'page Wix lourde : plus de faux hors_sujet (' . $wv['verdict'] . ')' );
+ok( false !== strpos( PMCPP_Links::slim_body( '<p>avant</p><script>non fermé' ), 'avant' ) && false === strpos( PMCPP_Links::slim_body( '<p>avant</p><script>non fermé' ), 'non fermé' ), 'slim_body : script non fermé ignoré' );
+ok( false !== strpos( PMCPP_Links::slim_body( '<scripture>texte</scripture>' ), 'texte' ), 'slim_body : balise au nom proche conservée' );
+$e500 = function ( $title, $text, $kw ) use ( $m ) {
+	return $m->invoke( null, 'https://uibie.com/', array( 'status' => 500, 'final_url' => '', 'body' => '<html><head><title>' . $title . '</title></head><body><p>' . $text . '</p></body></html>', 'redirects' => 0 ), $kw )['verdict'];
+};
+ok( 'erreur_serveur' === $e500( 'Uibie : apiculture urbaine', 'Formation apicole Uibie. ' . $long, PMCPP_Links::keywords( 'Uibie' ) ), 'page affichée malgré un code 500 : erreur_serveur' );
+ok( 'casse' === $e500( '', 'Internal Server Error', PMCPP_Links::keywords( 'Uibie' ) ), 'vraie erreur 500 : casse' );
+ok( 'casse' === $e500( 'Autre site', 'Tout autre chose. ' . $long, PMCPP_Links::keywords( 'Rucher des Mauges' ) ), 'code 500 sur une page sans rapport : casse' );
+
 /* 5. replace_in_content avec chaîne vide */
 $res = PMCPP_Tools::call( 'replace_in_content', array( 'id' => $id, 'search' => '<p>Stages courts.</p>', 'replace' => '<p></p>' ) );
 ok( empty( $res['isError'] ), 'remplacement effectué' );

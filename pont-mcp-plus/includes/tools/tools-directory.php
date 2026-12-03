@@ -104,7 +104,7 @@ PMCPP_Tools::register(
 
 PMCPP_Tools::register(
 	'check_links',
-	'Vérifie des liens depuis le serveur du site (requêtes en parallèle, redirections suivies). Le titre de chaque page est renvoyé : lisez-le, il révèle les sites repris. Verdicts : ok, redirige (même site), redirige_ailleurs (autre domaine), suspect (domaine parqué, à vendre, expiré ou site vide), detourne (domaine racheté pour un casino, des paris…), domaine_inexistant (le domaine ne répond plus), certificat_invalide (site en ligne mais HTTPS expiré), a_verifier (le site bloque les robots, réseau social ou page de connexion), casse, injoignable. Donnez « urls », ou « id » pour vérifier tous les liens externes d’un contenu (par tranches avec offset/limit, 40 maximum).',
+	'Vérifie des liens depuis le serveur du site (requêtes en parallèle, redirections suivies). Le titre de chaque page est renvoyé : lisez-le, il révèle les sites repris. Verdicts : ok, redirige (même site), redirige_ailleurs (autre domaine), suspect (domaine parqué, à vendre, expiré ou site vide), detourne (domaine racheté pour un casino, des paris…), domaine_inexistant (le domaine ne répond plus), certificat_invalide (site en ligne mais HTTPS expiré), erreur_serveur (la page s’affiche mais le serveur renvoie un code 5xx : lien à garder), a_verifier (le site bloque les robots, réseau social ou page de connexion), casse, injoignable. Donnez « urls », ou « id » pour vérifier tous les liens externes d’un contenu (par tranches avec offset/limit, 40 maximum).',
 	array(
 		'urls'   => array( 'type' => 'array', 'items' => array( 'type' => 'string' ) ),
 		'id'     => array( 'type' => 'integer', 'description' => 'Contenu dont on vérifie les liens externes.' ),

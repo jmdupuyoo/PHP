@@ -34,7 +34,7 @@ def tool(name, **args):
 
 v = tool("connector_version", refresh=True)
 print("    ", v)
-ok(v["installed"] == "1.3.0" and v["latest"] == "1.9.0" and v["update_available"], "nouvelle version détectée")
+ok(v["installed"] == "1.3.1" and v["latest"] == "1.9.0" and v["update_available"], "nouvelle version détectée")
 
 # Intégration au tableau de bord WordPress
 dash = php("$t = PMCPP_Updater::inject_update(new stdClass); echo isset($t->response['pont-mcp-plus/pont-mcp-plus.php']) ? $t->response['pont-mcp-plus/pont-mcp-plus.php']->new_version : 'non';")
@@ -51,20 +51,20 @@ php("delete_site_transient(PMCPP_Updater::CACHE);")
 
 up = tool("connector_update")
 print("    ", up)
-ok(isinstance(up, dict) and up["installed"] == "1.9.0" and up["previous"] == "1.3.0", "mise à jour installée par Claude")
+ok(isinstance(up, dict) and up["installed"] == "1.9.0" and up["previous"] == "1.3.1", "mise à jour installée par Claude")
 ok("1.9.0" in open("wordpress/wp-content/plugins/pont-mcp-plus/pont-mcp-plus.php").read(), "fichiers remplacés sur le disque")
 ok(php("echo is_plugin_active('pont-mcp-plus/pont-mcp-plus.php') ? 'actif' : 'inactif';") == "actif", "extension toujours active")
 
 v2 = tool("connector_version")
-ok(v2["installed"] == "1.9.0" and len(v2["backups"]) == 1 and not v2.get("update_available"), "nouvelle version en service, sauvegarde de la 1.3.0 conservée")
+ok(v2["installed"] == "1.9.0" and len(v2["backups"]) == 1 and not v2.get("update_available"), "nouvelle version en service, sauvegarde de la 1.3.1 conservée")
 ok(tool("connector_update") == "Pont MCP+ est déjà à jour (version 1.9.0).", "pas de réinstallation inutile")
 ok(isinstance(tool("directory_list_pages"), list), "les autres outils fonctionnent après la mise à jour")
 
 rb = tool("connector_rollback")
 print("    ", rb)
-ok(isinstance(rb, dict) and rb["installed"] == "1.3.0", "retour arrière vers la 1.3.0")
-ok("'PMCPP_VERSION', '1.3.0'" in open("wordpress/wp-content/plugins/pont-mcp-plus/pont-mcp-plus.php").read(), "fichiers de la 1.3.0 restaurés")
-ok(tool("connector_version")["installed"] == "1.3.0", "1.0.1 en service")
+ok(isinstance(rb, dict) and rb["installed"] == "1.3.1", "retour arrière vers la 1.3.1")
+ok("'PMCPP_VERSION', '1.3.1'" in open("wordpress/wp-content/plugins/pont-mcp-plus/pont-mcp-plus.php").read(), "fichiers de la 1.3.1 restaurés")
+ok(tool("connector_version")["installed"] == "1.3.1", "1.0.1 en service")
 
 php("PMCPP_Settings::update(array('allow_self_update'=>0));")
 ok(tool("connector_update")[0] == "ERREUR", "mise à jour refusée quand l'option est désactivée")

@@ -48,6 +48,10 @@ class PMCPP_Links {
 		'asbl', 'sarl', 'gaec', 'earl', 'sas', 'eurl', 'scop', 'the', 'and',
 	);
 
+	/** Taille téléchargée au maximum, et taille gardée pour l'analyse une fois les scripts retirés. */
+	const MAX_DOWNLOAD = 2000000;
+	const MAX_BODY     = 200000;
+
 	const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36 PontMCPPlus-LinkCheck';
 
 	/**
@@ -114,7 +118,7 @@ class PMCPP_Links {
 						$results[ $i ] = array(
 							'status'    => (int) $resp->status_code,
 							'final_url' => (string) $resp->url,
-							'body'      => substr( (string) $resp->body, 0, 200000 ),
+							'body'      => self::slim_body( (string) $resp->body ),
 							'redirects' => (int) $resp->redirects,
 						);
 					}
@@ -127,7 +131,7 @@ class PMCPP_Links {
 		foreach ( $valid as $i => $url ) {
 			if ( isset( $results[ $i ]['error'] ) && preg_match( '/ssl|certificate|certificat/i', $results[ $i ]['error'] ) ) {
 				$ssl_error = $results[ $i ]['error'];
-				$resp      = wp_safe_remote_get( $url, array( 'timeout' => $timeout, 'redirection' => 8, 'user-agent' => self::UA, 'limit_response_size' => 200000, 'sslverify' => false ) );
+				$resp      = wp_safe_remote_get( $url, array( 'timeout' => $timeout, 'redirection' => 8, 'user-agent' => self::UA, 'limit_response_size' => self::MAX_DOWNLOAD, 'sslverify' => false ) );
 				if ( ! is_wp_error( $resp ) ) {
 					$final = $url;
 					if ( isset( $resp['http_response'] ) && is_object( $resp['http_response'] ) && method_exists( $resp['http_response'], 'get_response_object' ) ) {
@@ -136,7 +140,7 @@ class PMCPP_Links {
 					$results[ $i ] = array(
 						'status'    => (int) wp_remote_retrieve_response_code( $resp ),
 						'final_url' => $final,
-						'body'      => (string) wp_remote_retrieve_body( $resp ),
+						'body'      => self::slim_body( (string) wp_remote_retrieve_body( $resp ) ),
 						'redirects' => $final !== $url ? 1 : 0,
 						'ssl_error' => $ssl_error,
 					);
@@ -151,7 +155,7 @@ class PMCPP_Links {
 				'timeout'             => $timeout,
 				'redirection'         => 8,
 				'user-agent'          => self::UA,
-				'limit_response_size' => 200000,
+				'limit_response_size' => self::MAX_DOWNLOAD,
 			) );
 			if ( is_wp_error( $resp ) ) {
 				$results[ $i ] = array( 'error' => $resp->get_error_message() );
@@ -164,11 +168,49 @@ class PMCPP_Links {
 			$results[ $i ] = array(
 				'status'    => (int) wp_remote_retrieve_response_code( $resp ),
 				'final_url' => $final,
-				'body'      => (string) wp_remote_retrieve_body( $resp ),
+				'body'      => self::slim_body( (string) wp_remote_retrieve_body( $resp ) ),
 				'redirects' => $final !== $url ? 1 : 0,
 			);
 		}
 		return $results;
+	}
+
+	/**
+	 * Allège une page avant analyse : retire le contenu des scripts, styles et SVG (souvent des
+	 * centaines de Ko en tête des sites Wix, Squarespace…), puis garde 200 000 caractères.
+	 * Sans cela, le texte visible de ces sites était coupé et l'organisme semblait absent.
+	 * Recherche par strpos plutôt que par expression régulière : pas de limite PCRE sur les grosses pages.
+	 */
+	public static function slim_body( $html ) {
+		$out = '';
+		$pos = 0;
+		$len = strlen( $html );
+		while ( $pos < $len && strlen( $out ) < self::MAX_BODY ) {
+			$next = false;
+			$tag  = '';
+			foreach ( array( 'script', 'style', 'svg' ) as $t ) {
+				$p = stripos( $html, '<' . $t, $pos );
+				if ( false !== $p && ( false === $next || $p < $next ) ) {
+					$c = isset( $html[ $p + strlen( $t ) + 1 ] ) ? $html[ $p + strlen( $t ) + 1 ] : '';
+					if ( '' === $c || false !== strpos( " \t\r\n>/", $c ) ) {
+						$next = $p;
+						$tag  = $t;
+					}
+				}
+			}
+			if ( false === $next ) {
+				$out .= substr( $html, $pos );
+				break;
+			}
+			$out .= substr( $html, $pos, $next - $pos ) . ' ';
+			$end  = stripos( $html, '</' . $tag, $next );
+			if ( false === $end ) {
+				break;
+			}
+			$close = strpos( $html, '>', $end );
+			$pos   = false === $close ? $len : $close + 1;
+		}
+		return substr( $out, 0, self::MAX_BODY );
 	}
 
 	/** Contrôle syntaxique d'une URL http(s), sans requête réseau. */
@@ -309,6 +351,10 @@ class PMCPP_Links {
 			} else {
 				$res['verdict'] = 'ok';
 			}
+		} elseif ( $s >= 500 && 503 !== $s && '' !== $title && mb_strlen( $visible_text ) >= 500 && ( ! $expect || $matched ) ) {
+			// Le serveur renvoie une erreur mais la page complète s'affiche (WordPress mal configuré, extension en panne…).
+			$res['verdict'] = 'erreur_serveur';
+			$res['detail']  = 'La page s’affiche normalement pour les visiteurs, mais le serveur renvoie le code HTTP ' . $s . ' (problème technique de son côté). Lien à conserver ; à revérifier plus tard.';
 		} elseif ( in_array( $s, array( 401, 403, 429, 503 ), true ) ) {
 			$res['verdict'] = 'a_verifier';
 			$res['detail']  = 'Le site refuse les robots ou est temporairement indisponible (HTTP ' . $s . ').';

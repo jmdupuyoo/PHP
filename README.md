@@ -52,7 +52,8 @@ déjà cette correction à l'activation.
   `ok`, `redirige`, `redirige_ailleurs`, `suspect` (domaine parqué, à vendre, ou site vide),
   `detourne` (domaine racheté pour un casino, des paris…), `hors_sujet` (la page répond mais ne cite
   jamais l'organisme, vérifié par `directory_audit`), `domaine_inexistant`, `certificat_invalide`
-  (site en ligne mais certificat HTTPS expiré), `a_verifier` (le site bloque les robots, réseau
+  (site en ligne mais certificat HTTPS expiré), `erreur_serveur` (la page s'affiche normalement mais
+  le serveur renvoie un code 5xx : lien à conserver), `a_verifier` (le site bloque les robots, réseau
   social ou page de connexion), `casse`, `injoignable`.
   Le titre de la page est donné pour confirmer qu'il s'agit bien du même organisme.
 - **Niveaux d'accès** : lecture seule, brouillons ou complet. Les outils non autorisés ne sont même
@@ -134,6 +135,9 @@ Depuis la version 1.3 :
 
 ## Historique
 
+- **1.3.1** : les pages lourdes (Wix, Squarespace…) sont lues en entier, scripts retirés, ce qui
+  supprime les faux `hors_sujet` ; nouveau verdict `erreur_serveur` pour un site qui s'affiche malgré
+  un code HTTP 5xx.
 - **1.3.0** : domaines à vendre, sites vides, domaines repris (casino…) et pages sans rapport avec
   l'organisme détectés par l'audit ; fiches dans un bloc Groupe ; liens de liste modifiables ou
   retirables un par un ; remplacement vide dans `replace_in_content`.
