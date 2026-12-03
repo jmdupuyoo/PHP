@@ -1,6 +1,6 @@
 {
-  "version": "1.3.3",
-  "sha256": "c3016a8230cb55d7c0442f2260e8508f7564f145036d47422c9aea8dfb130081",
-  "changelog": "Correction : une nouvelle adresse qui prolonge l'ancienne (https://site.fr/ vers https://site.fr/formation/) n'est plus doublée lors d'un remplacement de lien.",
-  "published": "2026-12-03T10:59:47Z"
+  "version": "1.4.0",
+  "sha256": "0fde846a12d05404c160f2bb32873c8271ad4124d6a2eb2ed3938ee6df6f46a0",
+  "changelog": "Redirections d'adresses : list_redirects, create_redirect (301, 410…, plusieurs à la fois), delete_redirect, test_redirect. Pour déplacer des pages vers un autre site (ex. fiches de races vers le blog) sans perdre visiteurs ni référencement.",
+  "published": "2026-12-03T12:07:15Z"
 }
