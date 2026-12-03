@@ -220,12 +220,15 @@ PMCPP_Tools::register(
 	array(
 		'id'             => array( 'type' => 'integer' ),
 		'search'         => array( 'type' => 'string', 'description' => 'Texte exact à rechercher (tel qu’il apparaît dans get_content).' ),
-		'replace'        => array( 'type' => 'string' ),
+		'replace'        => array( 'type' => 'string', 'description' => 'Texte de remplacement ; une chaîne vide supprime le passage.' ),
 		'expected_count' => array( 'type' => 'integer', 'description' => 'Nombre d’occurrences attendu (défaut 1). L’opération échoue si le nombre diffère.' ),
 		'regex'          => array( 'type' => 'boolean', 'description' => 'Interpréter « search » comme une expression régulière PCRE (sans délimiteurs).' ),
 	),
-	array( 'id', 'search', 'replace' ),
+	array( 'id', 'search' ),
 	function ( $a ) {
+		if ( ! array_key_exists( 'replace', $a ) || ! is_string( $a['replace'] ) ) {
+			PMCPP_Tools::fail( 'Argument obligatoire manquant : replace (chaîne vide pour supprimer le passage).' );
+		}
 		$post     = PMCPP_Tools::get_writable_post( $a['id'] );
 		$expected = (int) PMCPP_Tools::arg( $a, 'expected_count', 1 );
 		if ( ! empty( $a['regex'] ) ) {
@@ -244,7 +247,7 @@ PMCPP_Tools::register(
 			PMCPP_Tools::fail( $count . ' occurrence(s) trouvée(s), ' . $expected . ' attendue(s). Précisez le passage ou ajustez expected_count.' );
 		}
 		$new = ! empty( $a['regex'] ) ? preg_replace( $pattern, $a['replace'], $post->post_content ) : str_replace( $a['search'], $a['replace'], $post->post_content );
-		PMCPP_Tools::save_post_content( $post, $new, 'replace_in_content', $count . ' remplacement(s) dans « ' . get_the_title( $post ) . ' » : ' . mb_substr( $a['search'], 0, 80 ) . ' → ' . mb_substr( $a['replace'], 0, 80 ) );
+		PMCPP_Tools::save_post_content( $post, $new, 'replace_in_content', $count . ' remplacement(s) dans « ' . get_the_title( $post ) . ' » : ' . mb_substr( $a['search'], 0, 80 ) . ' → ' . ( '' === $a['replace'] ? '(supprimé)' : mb_substr( $a['replace'], 0, 80 ) ) );
 		return array( 'replaced' => $count, 'id' => $post->ID, 'link' => get_permalink( $post ) );
 	},
 	'draft'

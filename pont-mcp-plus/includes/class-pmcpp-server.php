@@ -35,7 +35,8 @@ class PMCPP_Server {
 			. "Avant de modifier un contenu, lisez-le avec get_content. Chaque modification crée une révision : list_revisions puis restore_revision permettent de revenir en arrière ; activity_log liste ce que Claude a fait.\n";
 		$text .= "Pour le design : theme_info puis fetch_site_url (HTML réel), get_custom_css avant update_custom_css.\n";
 		$text .= "Annuaires (pages de formations par département/région/pays) : directory_list_pages, puis directory_get_entries pour lire les fiches (département, organisme, description, liens). "
-			. "check_links ou directory_audit vérifient les liens depuis le serveur du site. Corrigez avec directory_update_entry, directory_add_entry, directory_remove_entry, ou directory_move_entry. "
+			. "check_links ou directory_audit vérifient les liens depuis le serveur du site. Les verdicts suspect, detourne et hors_sujet signalent un domaine repris ou à vendre même si la page répond : traitez-les comme des liens cassés. "
+			. "Corrigez avec directory_update_entry, directory_add_entry, directory_remove_entry, ou directory_move_entry (remove_url retire un seul lien d’une fiche, y compris dans une liste). "
 			. "Ne supprimez une fiche qu’après avoir vérifié par une recherche que l’organisme ou la formation n’existe plus ; sinon remplacez le lien par la nouvelle adresse.\n"
 			. "Connecteur : connector_version indique si une nouvelle version de Pont MCP+ est disponible ; connector_update l’installe (avec l’accord de l’utilisateur), connector_rollback revient à la précédente.";
 		$extra = trim( (string) PMCPP_Settings::get( 'instructions_extra' ) );

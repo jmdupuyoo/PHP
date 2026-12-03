@@ -104,7 +104,7 @@ PMCPP_Tools::register(
 
 PMCPP_Tools::register(
 	'check_links',
-	'Vérifie des liens depuis le serveur du site (requêtes en parallèle, redirections suivies). Verdicts : ok, redirige (même site), redirige_ailleurs (autre domaine), suspect (domaine parqué/expiré), domaine_inexistant (le domaine ne répond plus), certificat_invalide (site en ligne mais HTTPS expiré), a_verifier (le site bloque les robots, réseau social ou page de connexion), casse, injoignable. Donnez « urls », ou « id » pour vérifier tous les liens externes d’un contenu (par tranches avec offset/limit, 40 maximum).',
+	'Vérifie des liens depuis le serveur du site (requêtes en parallèle, redirections suivies). Le titre de chaque page est renvoyé : lisez-le, il révèle les sites repris. Verdicts : ok, redirige (même site), redirige_ailleurs (autre domaine), suspect (domaine parqué, à vendre, expiré ou site vide), detourne (domaine racheté pour un casino, des paris…), domaine_inexistant (le domaine ne répond plus), certificat_invalide (site en ligne mais HTTPS expiré), a_verifier (le site bloque les robots, réseau social ou page de connexion), casse, injoignable. Donnez « urls », ou « id » pour vérifier tous les liens externes d’un contenu (par tranches avec offset/limit, 40 maximum).',
 	array(
 		'urls'   => array( 'type' => 'array', 'items' => array( 'type' => 'string' ) ),
 		'id'     => array( 'type' => 'integer', 'description' => 'Contenu dont on vérifie les liens externes.' ),
@@ -145,7 +145,7 @@ PMCPP_Tools::register(
 
 PMCPP_Tools::register(
 	'directory_audit',
-	'Audit d’une page annuaire : vérifie le lien de chaque fiche et signale les fiches sans lien, aux liens cassés, redirigés ou suspects. À traiter par tranches (offset/limit sur les fiches, 30 par défaut). Ensuite : rechercher sur le web la nouvelle adresse ou la confirmation de fermeture, puis corriger.',
+	'Audit d’une page annuaire : vérifie le lien de chaque fiche et signale les fiches sans lien, aux liens cassés, redirigés, suspects (domaine à vendre, site vide), detourne (domaine racheté : casino, paris…) ou hors_sujet (la page ne cite jamais l’organisme). Les fiches groupées sous un bloc « Groupe » sont prises en compte. À traiter par tranches (offset/limit sur les fiches, 30 par défaut). Ensuite : rechercher sur le web la nouvelle adresse ou la confirmation de fermeture, puis corriger.',
 	array(
 		'id'            => array( 'type' => 'integer' ),
 		'offset'        => array( 'type' => 'integer' ),
@@ -161,19 +161,25 @@ PMCPP_Tools::register(
 		$slice   = array_slice( $s['entries'], $offset, $limit );
 		$entries = array();
 		$urls    = array();
+		$expect  = array();
 		foreach ( $slice as $e ) {
 			$d         = $dir->describe_entry( $e, $s, false );
 			$entries[] = $d;
+			// Une fiche à lien unique : la page liée doit parler de l'organisme (sinon « hors_sujet »).
+			$kw = 1 === count( $d['links'] ) ? PMCPP_Links::keywords( $d['name'] ) : array();
 			foreach ( $d['links'] as $u ) {
 				if ( 0 !== strpos( $u, home_url() ) ) {
 					$urls[] = $u;
+					if ( $kw ) {
+						$expect[ $u ] = isset( $expect[ $u ] ) ? array_values( array_unique( array_merge( $expect[ $u ], $kw ) ) ) : $kw;
+					}
 				}
 			}
 		}
 		$urls    = array_values( array_unique( $urls ) );
 		$checked = array();
 		foreach ( array_chunk( $urls, PMCPP_Links::MAX_PER_CALL ) as $chunk ) {
-			foreach ( PMCPP_Links::check( $chunk ) as $r ) {
+			foreach ( PMCPP_Links::check( $chunk, $expect ) as $r ) {
 				$checked[ $r['url'] ] = $r;
 			}
 		}
@@ -233,9 +239,9 @@ function pmcpp_directory_apply( $page_id, array $operations, $dry_run, $tool ) {
 				if ( empty( $op['key'] ) ) {
 					PMCPP_Tools::fail( $label . ' : « key » obligatoire.' );
 				}
-				$changes = array_intersect_key( $op, array_flip( array( 'name', 'description', 'url', 'old_url', 'new_url' ) ) );
+				$changes = array_intersect_key( $op, array_flip( array( 'name', 'description', 'url', 'old_url', 'new_url', 'remove_url', 'replace_body' ) ) );
 				if ( ! $changes ) {
-					PMCPP_Tools::fail( $label . ' : rien à modifier (name, description, url, ou old_url + new_url).' );
+					PMCPP_Tools::fail( $label . ' : rien à modifier (name, description, url, old_url + new_url, ou remove_url).' );
 				}
 				$before = $dir->update_entry( $op['key'], $changes );
 				$done[] = 'Fiche « ' . $before['name'] . ' » modifiée (' . implode( ', ', array_keys( $changes ) ) . ')' . ( ! empty( $op['note'] ) ? ' — ' . $op['note'] : '' );
@@ -287,7 +293,7 @@ $pmcpp_entry_props = array(
 
 PMCPP_Tools::register(
 	'directory_update_entry',
-	'Modifie une fiche d’annuaire : remplacer un lien (old_url + new_url, le texte du lien suit), changer le nom (name), réécrire la description (description, et url facultative), ou seulement changer le site (url seule : les anciens liens externes de la fiche sont remplacés).',
+	'Modifie une fiche d’annuaire : remplacer un lien (old_url + new_url, le texte du lien suit ; marche aussi dans les listes), retirer un seul lien (remove_url : une adresse affichée disparaît, un nom lié reste sans lien), changer le nom (name), réécrire la description (description, et url facultative), ou seulement changer le site (url seule : les anciens liens externes de la fiche sont remplacés ; url vide = retirer tous les liens). Pour une fiche qui contient une liste, utilisez old_url/new_url ou remove_url : description et url refusent d’effacer la liste sauf replace_body: true.',
 	array_merge(
 		array(
 			'id'      => array( 'type' => 'integer', 'description' => 'Page annuaire.' ),
@@ -295,6 +301,8 @@ PMCPP_Tools::register(
 			'name'    => array( 'type' => 'string' ),
 			'old_url' => array( 'type' => 'string' ),
 			'new_url' => array( 'type' => 'string' ),
+			'remove_url'   => array( 'type' => 'string', 'description' => 'Lien à retirer de la fiche (les autres liens restent).' ),
+			'replace_body' => array( 'type' => 'boolean', 'description' => 'Autoriser description/url à remplacer tout le corps, listes comprises.' ),
 			'dry_run' => array( 'type' => 'boolean', 'description' => 'Simuler sans enregistrer.' ),
 		),
 		$pmcpp_entry_props
@@ -384,6 +392,8 @@ PMCPP_Tools::register(
 					'url'         => array( 'type' => 'string' ),
 					'old_url'     => array( 'type' => 'string' ),
 					'new_url'     => array( 'type' => 'string' ),
+					'remove_url'  => array( 'type' => 'string' ),
+					'replace_body' => array( 'type' => 'boolean' ),
 					'after_key'   => array( 'type' => 'string' ),
 					'note'        => array( 'type' => 'string' ),
 				),

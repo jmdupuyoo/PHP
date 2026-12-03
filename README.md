@@ -49,9 +49,11 @@ déjà cette correction à l'activation.
   la page. Un nouveau département est inséré à sa place selon son numéro. Un département vide est
   retiré. L'option `dry_run` simule une modification avant de l'appliquer.
 - **Vérification des liens** depuis le serveur, en parallèle, avec un verdict pour chaque lien :
-  `ok`, `redirige`, `redirige_ailleurs`, `suspect` (domaine parqué ou à vendre),
-  `domaine_inexistant`, `certificat_invalide` (site en ligne mais certificat HTTPS expiré),
-  `a_verifier` (le site bloque les robots, réseau social ou page de connexion), `casse`, `injoignable`.
+  `ok`, `redirige`, `redirige_ailleurs`, `suspect` (domaine parqué, à vendre, ou site vide),
+  `detourne` (domaine racheté pour un casino, des paris…), `hors_sujet` (la page répond mais ne cite
+  jamais l'organisme, vérifié par `directory_audit`), `domaine_inexistant`, `certificat_invalide`
+  (site en ligne mais certificat HTTPS expiré), `a_verifier` (le site bloque les robots, réseau
+  social ou page de connexion), `casse`, `injoignable`.
   Le titre de la page est donné pour confirmer qu'il s'agit bien du même organisme.
 - **Niveaux d'accès** : lecture seule, brouillons ou complet. Les outils non autorisés ne sont même
   pas présentés à Claude.
@@ -102,6 +104,15 @@ p   Description… <a href="https://…">https://…</a>
 Une fiche se termine au paragraphe qui contient son lien. Le texte sans lien qui suit (par exemple
 une conclusion de page) n'est pas rattaché à la fiche.
 
+Depuis la version 1.3 :
+- les fiches rangées dans un bloc « Groupe » sans mise en forme (couleur, classe…) sont lues comme
+  les autres. Le groupe est retiré au premier enregistrement de la page, sans changement d'affichage ;
+- une fiche peut contenir une liste de liens (ex. les sociétés locales d'une fédération) :
+  `old_url` + `new_url` remplace un lien de la liste, `remove_url` en retire un seul (le nom reste
+  affiché sans lien). Une nouvelle `description` ou `url` refuse d'effacer la liste, sauf avec
+  `replace_body: true` ;
+- `replace_in_content` accepte un remplacement vide pour supprimer un passage.
+
 ## Méthode de révision d'un annuaire avec Claude
 
 1. `directory_list_pages` pour obtenir la liste des pages.
@@ -120,6 +131,15 @@ une conclusion de page) n'est pas rattaché à la fiche.
   (SHA-256), avec un jeton d'accès d'une heure et un jeton de renouvellement de 90 jours, renouvelé
   à chaque usage.
 - La révocation se fait client par client dans les réglages.
+
+## Historique
+
+- **1.3.0** : domaines à vendre, sites vides, domaines repris (casino…) et pages sans rapport avec
+  l'organisme détectés par l'audit ; fiches dans un bloc Groupe ; liens de liste modifiables ou
+  retirables un par un ; remplacement vide dans `replace_in_content`.
+- **1.2.0** : mises à jour lues directement dans le dépôt (`dist/`) en l'absence de release.
+- **1.1.0** : mise à jour autonome depuis GitHub, retour arrière.
+- **1.0.1** : verdicts `domaine_inexistant`, `certificat_invalide`, pages parquées en 503.
 
 ## Tests
 

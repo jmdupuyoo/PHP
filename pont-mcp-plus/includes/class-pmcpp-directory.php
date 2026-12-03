@@ -21,12 +21,59 @@ class PMCPP_Directory {
 	/** @var WP_Post */
 	public $post;
 
+	/** @var int Blocs « Groupe » sans mise en forme dont les fiches ont été remontées au premier niveau. */
+	public $unwrapped = 0;
+
 	public function __construct( WP_Post $post ) {
 		$this->post = $post;
 		if ( ! has_blocks( $post->post_content ) ) {
 			PMCPP_Tools::fail( 'Cette page n’utilise pas l’éditeur de blocs : les outils d’annuaire ne s’appliquent pas. Utilisez get_content et replace_in_content.' );
 		}
-		$this->blocks = parse_blocks( $post->post_content );
+		$this->blocks = $this->unwrap_groups( parse_blocks( $post->post_content ) );
+	}
+
+	/** Le bloc contient-il directement un titre du niveau donné ? */
+	private static function contains_heading( array $blocks, $level ) {
+		foreach ( $blocks as $b ) {
+			if ( self::heading_level( $b ) === $level ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** Groupe de simple mise en page (aucune couleur, classe, ancre ni style) : le retirer ne change pas l'affichage. */
+	private static function is_plain_group( array $b ) {
+		if ( 'core/group' !== $b['blockName'] ) {
+			return false;
+		}
+		$attrs = isset( $b['attrs'] ) ? (array) $b['attrs'] : array();
+		unset( $attrs['layout'] );
+		if ( isset( $attrs['tagName'] ) && 'div' === $attrs['tagName'] ) {
+			unset( $attrs['tagName'] );
+		}
+		return empty( $attrs );
+	}
+
+	/**
+	 * Fiches rangées dans un bloc « Groupe » (ex. un département entier) : on remonte leur contenu
+	 * au premier niveau pour pouvoir les lire et les modifier comme les autres.
+	 */
+	private function unwrap_groups( array $blocks ) {
+		$out = array();
+		foreach ( $blocks as $b ) {
+			if ( self::is_plain_group( $b ) && self::contains_heading( $b['innerBlocks'], 4 ) && ! self::contains_heading( $b['innerBlocks'], 2 ) ) {
+				$this->unwrapped++;
+				foreach ( $this->unwrap_groups( $b['innerBlocks'] ) as $inner ) {
+					$out[] = self::separator();
+					$out[] = $inner;
+				}
+				$out[] = self::separator();
+				continue;
+			}
+			$out[] = $b;
+		}
+		return $out;
 	}
 
 	/* ------------------------------------------------------------------ */
@@ -47,8 +94,37 @@ class PMCPP_Directory {
 		return preg_match( '#<h([1-6])#i', $block['innerHTML'], $m ) ? (int) $m[1] : 2;
 	}
 
+	/** HTML complet d'un bloc, y compris ses blocs imbriqués (éléments de liste, colonnes…). */
+	public static function full_html( $block ) {
+		if ( empty( $block['innerBlocks'] ) ) {
+			return isset( $block['innerHTML'] ) ? (string) $block['innerHTML'] : '';
+		}
+		$html = '';
+		$n    = 0;
+		foreach ( (array) $block['innerContent'] as $chunk ) {
+			if ( is_string( $chunk ) ) {
+				$html .= $chunk;
+			} elseif ( isset( $block['innerBlocks'][ $n ] ) ) {
+				$html .= self::full_html( $block['innerBlocks'][ $n++ ] );
+			}
+		}
+		return $html;
+	}
+
+	/** Applique une transformation au HTML d'un bloc et de tous ses blocs imbriqués. */
+	public static function map_html( array $block, callable $fn ) {
+		$block['innerHTML']    = $fn( (string) $block['innerHTML'] );
+		$block['innerContent'] = array_map( function ( $c ) use ( $fn ) {
+			return is_string( $c ) ? $fn( $c ) : $c;
+		}, (array) $block['innerContent'] );
+		foreach ( (array) $block['innerBlocks'] as $k => $inner ) {
+			$block['innerBlocks'][ $k ] = self::map_html( $inner, $fn );
+		}
+		return $block;
+	}
+
 	public static function block_text( $block ) {
-		$html = isset( $block['innerHTML'] ) ? $block['innerHTML'] : '';
+		$html = self::full_html( $block );
 		return trim( preg_replace( '/\s+/u', ' ', html_entity_decode( wp_strip_all_tags( $html ), ENT_QUOTES, 'UTF-8' ) ) );
 	}
 
@@ -117,7 +193,7 @@ class PMCPP_Directory {
 				continue;
 			}
 			$name = $b['blockName'] ? $b['blockName'] : 'core/freeform';
-			$has_link = (bool) preg_match( '#<a\s[^>]*href=["\']https?://#i', (string) $b['innerHTML'] );
+			$has_link = (bool) preg_match( '#<a\s[^>]*href=["\']https?://#i', self::full_html( $b ) );
 			if ( null !== $entry && in_array( $name, self::BODY_BLOCKS, true ) && ( empty( $entry['linked'] ) || $has_link ) ) {
 				$entry['body'][] = $i;
 				$entry['linked'] = ! empty( $entry['linked'] ) || $has_link;
@@ -151,7 +227,7 @@ class PMCPP_Directory {
 		}
 		$rendered = '';
 		foreach ( $e['body'] as $i ) {
-			$rendered .= $this->blocks[ $i ]['innerHTML'];
+			$rendered .= self::full_html( $this->blocks[ $i ] );
 		}
 		$out = array(
 			'key'         => $e['key'],
@@ -324,6 +400,43 @@ class PMCPP_Directory {
 		list( $e, $s ) = $this->find_entry( $key );
 		$before        = $this->describe_entry( $e, $s );
 
+		$remove = ! empty( $changes['remove_url'] ) ? $changes['remove_url']
+			: ( ! empty( $changes['old_url'] ) && array_key_exists( 'new_url', $changes ) && '' === trim( (string) $changes['new_url'] ) ? $changes['old_url'] : '' );
+		if ( $remove ) {
+			$found = false;
+			foreach ( $e['body'] as $i ) {
+				$b = $this->blocks[ $i ];
+				$full = self::full_html( $b );
+				if ( false === strpos( $full, $remove ) && false === strpos( $full, esc_url( $remove ) ) ) {
+					continue;
+				}
+				$found = true;
+				$strip = function ( $html ) use ( $remove ) {
+					// Lien affiché comme une adresse : supprimé avec l'espace qui le précède. Lien sur un nom : le nom reste, sans lien.
+					return preg_replace_callback(
+						'#(\s*)<a\s[^>]*href=(["\'])(?:' . preg_quote( esc_url( $remove ), '#' ) . '|' . preg_quote( $remove, '#' ) . ')\2[^>]*>(.*?)</a>#is',
+						function ( $m ) {
+							return preg_match( '#^\s*(https?://|www\.)#i', wp_strip_all_tags( $m[3] ) ) ? '' : $m[1] . $m[3];
+						},
+						$html
+					);
+				};
+				$this->blocks[ $i ] = self::map_html( $b, $strip );
+			}
+			if ( ! $found ) {
+				PMCPP_Tools::fail( 'Lien « ' . $remove . ' » absent de la fiche « ' . $e['name'] . ' ».' );
+			}
+		}
+
+		if ( ( isset( $changes['description'] ) || isset( $changes['url'] ) ) && empty( $changes['replace_body'] ) ) {
+			foreach ( $e['body'] as $i ) {
+				$bn = $this->blocks[ $i ]['blockName'];
+				if ( $bn && 'core/paragraph' !== $bn ) {
+					PMCPP_Tools::fail( 'La fiche « ' . $e['name'] . ' » contient aussi un bloc ' . $bn . ' (liste, image…) qui serait effacé par une nouvelle description ou un changement d’url. Corrigez ses liens un par un (old_url + new_url, ou remove_url), ou ajoutez replace_body: true pour tout remplacer.' );
+				}
+			}
+		}
+
 		if ( ! empty( $changes['old_url'] ) && ! empty( $changes['new_url'] ) ) {
 			$old = $changes['old_url'];
 			$new = $changes['new_url'];
@@ -333,7 +446,8 @@ class PMCPP_Directory {
 			$found = false;
 			foreach ( $e['body'] as $i ) {
 				$b = $this->blocks[ $i ];
-				if ( false === strpos( $b['innerHTML'], $old ) && false === strpos( $b['innerHTML'], esc_url( $old ) ) ) {
+				$full = self::full_html( $b );
+				if ( false === strpos( $full, $old ) && false === strpos( $full, esc_url( $old ) ) ) {
 					continue;
 				}
 				$found = true;
@@ -353,11 +467,7 @@ class PMCPP_Directory {
 					);
 					return str_replace( $old, $new, $html );
 				};
-				$b['innerHTML']    = $swap( $b['innerHTML'] );
-				$b['innerContent'] = array_map( function ( $c ) use ( $swap ) {
-					return is_string( $c ) ? $swap( $c ) : $c;
-				}, $b['innerContent'] );
-				$this->blocks[ $i ] = $b;
+				$this->blocks[ $i ] = self::map_html( $b, $swap );
 			}
 			if ( ! $found ) {
 				PMCPP_Tools::fail( 'Lien « ' . $old . ' » absent de la fiche « ' . $e['name'] . ' ».' );

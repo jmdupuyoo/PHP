@@ -18,6 +18,34 @@ class PMCPP_Links {
 		'parked free', 'parkingcrew', 'sedoparking', 'sedo.com', 'hugedomains', 'dan.com', 'afternic', 'bodis.com',
 		'domain parking', 'site en construction', 'website coming soon', 'under construction', 'account suspended',
 		'compte suspendu', 'this site can’t be reached', 'default web site page', 'welcome to nginx', 'it works!',
+		'domain for sale', 'domain name for sale', 'premium domain', 'make an offer', 'faire une offre pour ce domaine',
+		'acheter ce nom de domaine', 'ce domaine est en vente', 'dovendi', 'domainmarket', 'atom.com/name', 'squadhelp',
+		'site en cours de construction', 'page par défaut', 'hostinger horizons', 'parked domain', 'domaine parqué',
+	);
+
+	/**
+	 * Domaine racheté pour un tout autre usage (casino, paris, crédit…) : le site affiché n'a plus rien à voir
+	 * avec l'organisme, même si la page répond normalement.
+	 */
+	const HIJACK_HINTS = array(
+		'casino en ligne', 'casino online', 'online casino', 'meilleurs casinos', 'paris sportifs', 'sports betting',
+		'machines à sous', 'slot gacor', 'judi online', 'bonus sans dépôt', 'free spins', 'tours gratuits', 'poker en ligne',
+		'crypto casino', 'betting sites', 'escort', 'viagra', 'cialis', 'prêt rapide', 'payday loan',
+	);
+
+	/** Titres qui trahissent un site vide ou une page par défaut. */
+	const EMPTY_TITLE_HINTS = array(
+		'bonjour tout le monde', 'hello world', 'just another wordpress site', 'un site utilisant wordpress',
+		'coming soon', 'bientôt disponible', 'en construction', 'index of /', 'est à vendre', 'is for sale', 'nom de domaine',
+	);
+
+	/** Mots trop courants pour juger qu'une page correspond à un organisme. */
+	const STOPWORDS = array(
+		'association', 'associations', 'syndicat', 'societe', 'federation', 'groupement', 'union', 'centre', 'ecole', 'ecoles',
+		'formation', 'formations', 'departement', 'departemental', 'departementale', 'regional', 'regionale', 'national',
+		'nationale', 'pays', 'region', 'canton', 'province', 'avec', 'pour', 'dans', 'sous', 'leur', 'leurs', 'notre', 'votre',
+		'site', 'page', 'accueil', 'officiel', 'france', 'cours', 'stage', 'stages', 'des', 'les', 'aux', 'une',
+		'asbl', 'sarl', 'gaec', 'earl', 'sas', 'eurl', 'scop', 'the', 'and',
 	);
 
 	const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36 PontMCPPlus-LinkCheck';
@@ -28,7 +56,7 @@ class PMCPP_Links {
 	 * @param string[] $urls URL à vérifier.
 	 * @return array Résultat par URL.
 	 */
-	public static function check( array $urls ) {
+	public static function check( array $urls, array $expect = array() ) {
 		$urls = array_values( array_unique( array_filter( array_map( 'trim', $urls ) ) ) );
 		if ( count( $urls ) > self::MAX_PER_CALL ) {
 			PMCPP_Tools::fail( 'Au maximum ' . self::MAX_PER_CALL . ' liens par appel (reçus : ' . count( $urls ) . '). Utilisez offset/limit.' );
@@ -37,7 +65,7 @@ class PMCPP_Links {
 		$raw     = self::fetch_all( $urls, $timeout );
 		$out     = array();
 		foreach ( $urls as $i => $url ) {
-			$out[] = self::analyse( $url, $raw[ $i ] );
+			$out[] = self::analyse( $url, $raw[ $i ], isset( $expect[ $url ] ) ? (array) $expect[ $url ] : array() );
 		}
 		return $out;
 	}
@@ -156,7 +184,49 @@ class PMCPP_Links {
 	}
 
 	/** Interprète une réponse et produit un verdict lisible. */
-	private static function analyse( $url, array $r ) {
+	/**
+	 * Mots significatifs d'un nom d'organisme (pour vérifier que la page liée en parle bien).
+	 *
+	 * @return string[]
+	 */
+	public static function keywords( $text ) {
+		$t     = strtolower( remove_accents( html_entity_decode( (string) $text, ENT_QUOTES, 'UTF-8' ) ) );
+		$words = preg_split( '/[^a-z0-9]+/', $t, -1, PREG_SPLIT_NO_EMPTY );
+		$out   = array();
+		$init  = '';
+		foreach ( $words as $w ) {
+			// Mots de 3 lettres et plus (« efp », « sam »), ou sigles avec chiffres (« api82 », « gdsa29 »).
+			if ( ( strlen( $w ) >= 3 || preg_match( '/[a-z][0-9]|[0-9][a-z]/', $w ) ) && ! in_array( $w, self::STOPWORDS, true ) ) {
+				$out[] = $w;
+			}
+			if ( ! in_array( $w, array( 'd', 'de', 'des', 'du', 'la', 'le', 'les', 'l', 'et', 'en', 'au', 'aux', 'a' ), true ) && ! ctype_digit( $w ) ) {
+				$init .= $w[0];
+			}
+		}
+		// Sigle formé des initiales (« Fédération royale provinciale liégeoise d'apiculture » → frpla).
+		if ( strlen( $init ) >= 3 && strlen( $init ) <= 8 ) {
+			$out[] = $init;
+		}
+		return array_values( array_unique( $out ) );
+	}
+
+	/** La page (texte, titre ou nom de domaine) cite-t-elle l'un des mots attendus ? */
+	private static function mentions( array $expect, $text, array $hosts ) {
+		$text  = str_replace( '.', '', $text ); // « F.R.P.L.A. » → « frpla »
+		$found = array();
+		foreach ( $expect as $kw ) {
+			$hit = strlen( $kw ) >= 5 ? false !== strpos( $text, $kw ) : (bool) preg_match( '/\b' . preg_quote( $kw, '/' ) . '\b/', $text );
+			foreach ( $hosts as $h ) {
+				$hit = $hit || false !== strpos( str_replace( '-', '', $h ), $kw );
+			}
+			if ( $hit ) {
+				$found[] = $kw;
+			}
+		}
+		return $found;
+	}
+
+	private static function analyse( $url, array $r, array $expect = array() ) {
 		$res = array( 'url' => $url );
 		if ( isset( $r['error'] ) ) {
 			$res['verdict'] = isset( $r['verdict'] ) ? $r['verdict'] : 'injoignable';
@@ -180,12 +250,42 @@ class PMCPP_Links {
 				$parked[] = $hint;
 			}
 		}
+		$hijack = array();
+		foreach ( self::HIJACK_HINTS as $hint ) {
+			if ( false !== strpos( $lower, $hint ) ) {
+				$hijack[] = $hint;
+			}
+		}
+		$ltitle      = mb_strtolower( $title );
+		$empty_title = array();
+		foreach ( self::EMPTY_TITLE_HINTS as $hint ) {
+			if ( '' !== $ltitle && false !== strpos( $ltitle, $hint ) ) {
+				$empty_title[] = $hint;
+			}
+		}
+		// « domain »/« à vendre » dans un titre ne suffit pas seuls si le titre parle aussi de l'organisme.
+		$text_norm = strtolower( remove_accents( $lower ) );
+		$matched   = $expect ? self::mentions( $expect, $text_norm, array( self::host( $url ), self::host( isset( $res['final_url'] ) ? $res['final_url'] : $url ) ) ) : array();
+		// « Bientôt disponible », « en construction »… ne suffisent pas si la page parle bien de l'organisme.
+		// Un titre « … est à vendre » ou « nom de domaine », lui, cite souvent le domaine lui-même : toujours suspect.
+		if ( $empty_title && $expect && $matched && ! array_diff( $empty_title, array( 'coming soon', 'bientôt disponible', 'en construction' ) ) ) {
+			$empty_title = array();
+		}
+		$visible_text = trim( preg_replace( '/\s+/u', ' ', wp_strip_all_tags( preg_replace( '#<(script|style|noscript)[^>]*>.*?</\1>#is', ' ', $r['body'] ) ) ) );
 
 		$s           = $r['status'];
 		$final_host  = self::host( isset( $res['final_url'] ) ? $res['final_url'] : $url );
 		$social      = (bool) preg_match( '/(^|\.)(facebook|instagram|linkedin|twitter|x)\.com$/', $final_host );
 		$login_wall  = isset( $res['final_url'] ) && preg_match( '#/(login|signin|connexion|auth)\b#i', $res['final_url'] );
-		if ( $parked ) {
+		if ( $hijack && ( ! $expect || ! $matched ) ) {
+			$res['verdict'] = 'detourne';
+			$res['detail']  = 'Le domaine affiche un tout autre site (' . implode( ', ', array_slice( $hijack, 0, 3 ) ) . ') : il a été racheté après l’abandon par l’organisme. Lien à remplacer ou à retirer.';
+		} elseif ( ! $parked && ! $empty_title && $s >= 200 && $s < 300 && mb_strlen( $visible_text ) < 1500
+			&& preg_match( '/bonjour tout le monde|hello world!|un site utilisant wordpress|just another wordpress site/i', $visible_text ) ) {
+			$res['verdict'] = 'suspect';
+			$res['detail']  = 'Site vide (WordPress fraîchement installé, page d’exemple « Bonjour tout le monde ») : l’ancien site a disparu.';
+		} elseif ( $parked || ( $empty_title && $s >= 200 && $s < 400 ) ) {
+			$parked = array_merge( $parked, $empty_title );
 			// Quel que soit le code HTTP : une page « domaine à vendre » signifie que le site a disparu.
 			$res['verdict'] = 'suspect';
 			$res['detail']  = 'Domaine expiré, parqué ou à vendre (' . implode( ', ', array_slice( $parked, 0, 3 ) ) . ') : l’organisme a probablement changé d’adresse ou cessé son activité.';
@@ -195,6 +295,10 @@ class PMCPP_Links {
 		} elseif ( ! empty( $r['ssl_error'] ) && $s >= 200 && $s < 400 ) {
 			$res['verdict'] = 'certificat_invalide';
 			$res['detail']  = 'Site en ligne mais certificat HTTPS expiré ou invalide (les visiteurs voient une alerte de sécurité) : site probablement peu entretenu, vérifier que l’organisme est toujours actif. (' . $r['ssl_error'] . ')';
+		} elseif ( $s >= 200 && $s < 300 && $expect && ! $matched && mb_strlen( $visible_text ) >= 300 ) {
+			// La page répond mais ne cite jamais l'organisme : domaine repris, ou lien vers une page sans rapport.
+			$res['verdict'] = 'hors_sujet';
+			$res['detail']  = 'La page ne mentionne pas l’organisme (mots cherchés : ' . implode( ', ', array_slice( $expect, 0, 5 ) ) . ') : vérifier qu’il s’agit toujours de son site.';
 		} elseif ( $s >= 200 && $s < 300 ) {
 			if ( $domain_changed ) {
 				$res['verdict'] = 'redirige_ailleurs';
