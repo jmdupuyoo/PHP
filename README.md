@@ -72,7 +72,8 @@ Pont MCP+ va chercher lui-même ses nouvelles versions dans les **releases GitHu
   dans un dossier protégé de `wp-content/uploads`). La case « Autoriser Claude à installer les
   mises à jour » dans les réglages permet de couper cette possibilité.
 
-**Dépôt privé** : l'extension a besoin d'un jeton GitHub en lecture seule.
+**Aucun jeton n'est nécessaire tant que le dépôt est public** (c'est le cas de `jmdupuyoo/PHP`).
+Si le dépôt devient privé, l'extension aura besoin d'un jeton GitHub en lecture seule :
 1. Sur GitHub : *Settings › Developer settings › Personal access tokens › Fine-grained tokens ›
    Generate new token*.
 2. *Repository access* : **Only select repositories**, puis `jmdupuyoo/PHP`.
