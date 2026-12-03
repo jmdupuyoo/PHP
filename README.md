@@ -23,7 +23,7 @@ hébergeur bloque l'en-tête `Authorization`. Cliquez alors sur le bouton
 **Corriger la transmission de l'en-tête Authorization** dans les réglages. L'extension tente
 déjà cette correction à l'activation.
 
-## Outils (41)
+## Outils (44)
 
 | Domaine | Outils |
 |---|---|
@@ -33,6 +33,7 @@ déjà cette correction à l'activation.
 | Médias | `list_media` (y compris les images sans texte alternatif), `upload_media`, `update_media`, `insert_media`, `search_free_images` (Wikimedia Commons, avec licence et auteur) |
 | SEO | `get_seo`, `update_seo`, `seo_audit`. Compatible Yoast, Rank Math et SEOPress ; sans extension SEO, Pont MCP+ affiche lui-même la méta description et les balises Open Graph |
 | Design | `get_custom_css`, `update_custom_css`, `restore_custom_css` |
+| Connecteur | `connector_version`, `connector_update`, `connector_rollback` |
 | Annuaires | `directory_list_pages`, `directory_get_entries`, `check_links`, `directory_audit`, `directory_update_entry`, `directory_add_entry`, `directory_remove_entry`, `directory_move_entry`, `directory_apply_changes` |
 
 ### Améliorations par rapport à Pont MCP
@@ -55,6 +56,34 @@ déjà cette correction à l'activation.
 - **Niveaux d'accès** : lecture seule, brouillons ou complet. Les outils non autorisés ne sont même
   pas présentés à Claude.
 - **Consignes supplémentaires** (ton éditorial, public visé…) transmises à Claude à chaque connexion.
+
+## Mises à jour automatiques (depuis la version 1.1.0)
+
+Pont MCP+ va chercher lui-même ses nouvelles versions dans les **releases GitHub** du dépôt
+(`jmdupuyoo/PHP` par défaut).
+
+- **Dans WordPress** : la nouvelle version apparaît dans *Tableau de bord › Mises à jour* et
+  dans la liste des extensions. Le lien « Activer les mises à jour auto » de WordPress fonctionne
+  aussi pour elle.
+- **Depuis Claude** : `connector_version` indique la version disponible et ses nouveautés,
+  `connector_update` l'installe, `connector_rollback` revient à la version précédente.
+- **Sécurité** : l'empreinte SHA-256 publiée avec la version est vérifiée avant l'installation,
+  ainsi que la structure de l'archive. La version remplacée est sauvegardée (les 5 dernières,
+  dans un dossier protégé de `wp-content/uploads`). La case « Autoriser Claude à installer les
+  mises à jour » dans les réglages permet de couper cette possibilité.
+
+**Dépôt privé** : l'extension a besoin d'un jeton GitHub en lecture seule.
+1. Sur GitHub : *Settings › Developer settings › Personal access tokens › Fine-grained tokens ›
+   Generate new token*.
+2. *Repository access* : **Only select repositories**, puis `jmdupuyoo/PHP`.
+3. *Permissions* : **Contents : Read-only** (rien d'autre).
+4. Collez le jeton dans *Réglages › Pont MCP+ › Mises à jour*. Ne le collez jamais dans une conversation.
+
+**Publier une version** (développeur) : augmenter la version dans `pont-mcp-plus/pont-mcp-plus.php`
+(en-tête et constante), puis lancer `tools/release.sh "Notes de version"`.
+
+Autre source possible : un **manifeste JSON** public
+(`{"version": "1.2.0", "package": "https://…/pont-mcp-plus.zip", "sha256": "…", "changelog": "…"}`).
 
 ## Structure attendue des pages annuaire
 
@@ -93,4 +122,5 @@ une conclusion de page) n'est pas rattaché à la fiche.
 
 Le dossier `tests/` contient un test de bout en bout (WordPress local avec SQLite, serveur PHP
 intégré). Il couvre le parcours OAuth complet de claude.ai, puis les outils : annuaires, liens,
-rédaction, SEO, CSS, révisions et niveaux d'accès.
+rédaction, SEO, CSS, révisions et niveaux d'accès. `update_test.py` (préparé par `build_test_pkg.sh`)
+teste la mise à jour autonome : détection, empreinte falsifiée refusée, installation, retour arrière.

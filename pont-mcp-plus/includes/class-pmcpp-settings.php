@@ -25,6 +25,11 @@ class PMCPP_Settings {
 			'directory_pattern'  => 'formation',
 			'link_timeout'       => 12,
 			'instructions_extra' => '',
+			'update_source'      => 'github',
+			'update_repo'        => 'jmdupuyoo/PHP',
+			'update_token'       => '',
+			'update_manifest'    => '',
+			'allow_self_update'  => 1,
 		);
 	}
 

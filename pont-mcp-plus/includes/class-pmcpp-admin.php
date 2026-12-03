@@ -41,7 +41,18 @@ class PMCPP_Admin {
 			'directory_pattern'  => isset( $_POST['directory_pattern'] ) ? sanitize_text_field( wp_unslash( $_POST['directory_pattern'] ) ) : '',
 			'link_timeout'       => isset( $_POST['link_timeout'] ) ? max( 3, min( 30, (int) $_POST['link_timeout'] ) ) : 12,
 			'instructions_extra' => isset( $_POST['instructions_extra'] ) ? sanitize_textarea_field( wp_unslash( $_POST['instructions_extra'] ) ) : '',
+			'update_source'      => isset( $_POST['update_source'] ) && 'manifest' === $_POST['update_source'] ? 'manifest' : 'github',
+			'update_repo'        => isset( $_POST['update_repo'] ) ? preg_replace( '#[^\w./-]#', '', wp_unslash( $_POST['update_repo'] ) ) : '',
+			'update_manifest'    => isset( $_POST['update_manifest'] ) ? esc_url_raw( wp_unslash( $_POST['update_manifest'] ) ) : '',
+			'allow_self_update'  => empty( $_POST['allow_self_update'] ) ? 0 : 1,
 		) );
+		if ( ! empty( $_POST['update_token_clear'] ) ) {
+			PMCPP_Settings::update( array( 'update_token' => '' ) );
+		} elseif ( ! empty( $_POST['update_token'] ) ) {
+			PMCPP_Settings::update( array( 'update_token' => sanitize_text_field( wp_unslash( $_POST['update_token'] ) ) ) );
+		}
+		delete_site_transient( PMCPP_Updater::CACHE );
+		delete_site_transient( 'update_plugins' );
 		self::back( 'Réglages enregistrés.' );
 	}
 
@@ -110,6 +121,28 @@ class PMCPP_Admin {
 					<tr><th scope="row"><label for="pmcpp_rh">Domaines de retour OAuth autorisés</label></th><td>
 						<textarea id="pmcpp_rh" name="redirect_hosts" rows="4" class="regular-text code"><?php echo esc_textarea( $s['redirect_hosts'] ); ?></textarea>
 						<p class="description">Un par ligne. Laissez claude.ai et claude.com.</p>
+					</td></tr>
+					<tr><th scope="row">Mises à jour de Pont MCP+</th><td>
+						<p><strong>Version installée : <?php echo esc_html( PMCPP_VERSION ); ?></strong>
+						<?php
+						$latest = PMCPP_Updater::latest();
+						if ( is_wp_error( $latest ) ) {
+							echo ' — <span style="color:#b32d2e">' . esc_html( $latest->get_error_message() ) . '</span>';
+						} elseif ( version_compare( $latest['version'], PMCPP_VERSION, '>' ) ) {
+							echo ' — <strong style="color:#00a32a">version ' . esc_html( $latest['version'] ) . ' disponible</strong> (<a href="' . esc_url( admin_url( 'update-core.php' ) ) . '">mettre à jour</a>)';
+						} else {
+							echo ' — à jour';
+						}
+						?></p>
+						<label><input type="radio" name="update_source" value="github" <?php checked( $s['update_source'], 'github' ); ?>> Releases GitHub du dépôt</label>
+						<input type="text" name="update_repo" class="regular-text code" value="<?php echo esc_attr( $s['update_repo'] ); ?>" placeholder="propriétaire/dépôt"><br>
+						<label style="display:inline-block;margin:6px 0 0 24px">Jeton GitHub (dépôt privé, lecture seule) :
+							<input type="password" name="update_token" class="regular-text" autocomplete="new-password" placeholder="<?php echo $s['update_token'] ? '•••••••• enregistré — laisser vide pour le conserver' : 'github_pat_…'; ?>"></label>
+						<?php if ( $s['update_token'] ) : ?><label><input type="checkbox" name="update_token_clear" value="1"> effacer</label><?php endif; ?><br>
+						<label style="display:block;margin-top:8px"><input type="radio" name="update_source" value="manifest" <?php checked( $s['update_source'], 'manifest' ); ?>> Manifeste JSON</label>
+						<input type="url" name="update_manifest" class="regular-text code" value="<?php echo esc_attr( $s['update_manifest'] ); ?>" placeholder="https://…/pont-mcp-plus.json">
+						<label style="display:block;margin-top:8px"><input type="checkbox" name="allow_self_update" value="1" <?php checked( ! empty( $s['allow_self_update'] ) ); ?>> Autoriser Claude à installer les mises à jour et à revenir à une version précédente</label>
+						<p class="description">Les nouvelles versions apparaissent aussi dans Tableau de bord › Mises à jour ; la mise à jour automatique peut être activée dans la liste des extensions. Une sauvegarde de la version remplacée est conservée (5 dernières).</p>
 					</td></tr>
 					<tr><th scope="row"><label for="pmcpp_ie">Consignes supplémentaires pour Claude</label></th><td>
 						<textarea id="pmcpp_ie" name="instructions_extra" rows="4" class="large-text"><?php echo esc_textarea( $s['instructions_extra'] ); ?></textarea>
