@@ -174,6 +174,24 @@ class PMCPP_Admin {
 				</tbody></table>
 			<?php endif; ?>
 
+			<h2>Redirections</h2>
+			<?php $redirects = PMCPP_Redirects::listing(); ?>
+			<?php if ( ! $redirects ) : ?>
+				<p>Aucune redirection. Claude peut en créer avec l’outil <code>create_redirect</code>.</p>
+			<?php else : ?>
+				<table class="widefat striped"><thead><tr><th>Adresse</th><th>Destination</th><th style="width:60px">Code</th><th>Note</th><th style="width:90px">Visites</th></tr></thead><tbody>
+				<?php foreach ( $redirects as $r ) : ?>
+					<tr>
+						<td><a href="<?php echo esc_url( $r['url'] ); ?>"><code><?php echo esc_html( $r['source'] ); ?></code></a></td>
+						<td><?php echo $r['target'] ? '<a href="' . esc_url( $r['target'] ) . '">' . esc_html( $r['target'] ) . '</a>' : '— (page retirée)'; ?></td>
+						<td><?php echo esc_html( $r['code'] ); ?></td>
+						<td><?php echo esc_html( $r['note'] ); ?></td>
+						<td><?php echo esc_html( $r['hits'] ); ?></td>
+					</tr>
+				<?php endforeach; ?>
+				</tbody></table>
+			<?php endif; ?>
+
 			<h2>Journal des actions de Claude</h2>
 			<table class="widefat striped"><thead><tr><th style="width:140px">Date</th><th style="width:180px">Outil</th><th>Action</th></tr></thead><tbody>
 			<?php foreach ( PMCPP_Log::recent( 60 ) as $row ) : ?>

@@ -23,7 +23,7 @@ hébergeur bloque l'en-tête `Authorization`. Cliquez alors sur le bouton
 **Corriger la transmission de l'en-tête Authorization** dans les réglages. L'extension tente
 déjà cette correction à l'activation.
 
-## Outils (44)
+## Outils (48)
 
 | Domaine | Outils |
 |---|---|
@@ -34,6 +34,7 @@ déjà cette correction à l'activation.
 | SEO | `get_seo`, `update_seo`, `seo_audit`. Compatible Yoast, Rank Math et SEOPress ; sans extension SEO, Pont MCP+ affiche lui-même la méta description et les balises Open Graph |
 | Design | `get_custom_css`, `update_custom_css`, `restore_custom_css` |
 | Connecteur | `connector_version`, `connector_update`, `connector_rollback` |
+| Redirections | `list_redirects`, `create_redirect` (301 par défaut, 302/307/308, 410 pour une page retirée ; plusieurs à la fois), `delete_redirect`, `test_redirect`. Appliquées par le site lui-même, sans autre extension ; boucles refusées, nombre de visites redirigées affiché dans Réglages › Pont MCP+ |
 | Annuaires | `directory_list_pages`, `directory_get_entries`, `check_links`, `directory_audit`, `directory_update_entry`, `directory_add_entry`, `directory_remove_entry`, `directory_move_entry`, `directory_apply_changes` |
 
 ### Améliorations par rapport à Pont MCP
@@ -135,6 +136,9 @@ Depuis la version 1.3 :
 
 ## Historique
 
+- **1.4.0** : redirections d'adresses gérées par Pont MCP+ (`list_redirects`, `create_redirect`,
+  `delete_redirect`, `test_redirect`), pour déplacer des pages vers un autre site sans perdre visiteurs
+  ni référencement. Liste et compteurs de visites dans Réglages › Pont MCP+.
 - **1.3.3** : correction d'un bogue de `old_url`/`new_url` : quand la nouvelle adresse prolongeait
   l'ancienne (`https://site.fr/` → `https://site.fr/formation/`), elle était remplacée deux fois
   (`…/formation/formation/`).
@@ -153,5 +157,6 @@ Depuis la version 1.3 :
 
 Le dossier `tests/` contient un test de bout en bout (WordPress local avec SQLite, serveur PHP
 intégré). Il couvre le parcours OAuth complet de claude.ai, puis les outils : annuaires, liens,
-rédaction, SEO, CSS, révisions et niveaux d'accès. `update_test.py` (préparé par `build_test_pkg.sh`)
+rédaction, SEO, CSS, révisions et niveaux d'accès. `v13_test.php` et `v14_test.php` couvrent les annuaires 1.3 et les redirections
+(validation, boucles, lots, 301/410 réellement servis par le site, compteurs). `update_test.py` (préparé par `build_test_pkg.sh`)
 teste la mise à jour autonome : détection, empreinte falsifiée refusée, installation, retour arrière.

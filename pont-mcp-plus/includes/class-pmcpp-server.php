@@ -38,6 +38,7 @@ class PMCPP_Server {
 			. "check_links ou directory_audit vérifient les liens depuis le serveur du site. Les verdicts suspect, detourne et hors_sujet signalent un domaine repris ou à vendre même si la page répond : traitez-les comme des liens cassés. "
 			. "Corrigez avec directory_update_entry, directory_add_entry, directory_remove_entry, ou directory_move_entry (remove_url retire un seul lien d’une fiche, y compris dans une liste). "
 			. "Ne supprimez une fiche qu’après avoir vérifié par une recherche que l’organisme ou la formation n’existe plus ; sinon remplacez le lien par la nouvelle adresse.\n"
+			. "Redirections : list_redirects, create_redirect (301 par défaut, 410 pour une page retirée ; plusieurs à la fois avec items), delete_redirect, test_redirect. Ne redirigez une page qu’une fois sa destination publiée, puis vérifiez avec test_redirect.\n"
 			. "Connecteur : connector_version indique si une nouvelle version de Pont MCP+ est disponible ; connector_update l’installe (avec l’accord de l’utilisateur), connector_rollback revient à la précédente.";
 		$extra = trim( (string) PMCPP_Settings::get( 'instructions_extra' ) );
 		if ( '' !== $extra ) {
