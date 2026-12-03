@@ -1,1 +1,95 @@
-# PHP
+# Pont MCP+
+
+Extension WordPress qui relie un site à Claude (claude.ai) par le protocole MCP. Elle reprend le
+principe de Pont MCP (rédaction, pages, médias, SEO, CSS) et ajoute des outils pour notre travail
+sur les annuaires de formations, un journal des actions et la restauration des versions.
+
+Elle a d'abord été conçue pour **apiculture.idlwt.com**, mais elle fonctionne sur n'importe quel
+site WordPress 5.6 ou plus récent (PHP 7.2 minimum). Testée sur WordPress 6.0.9 et 7.1.5.
+Elle peut être installée à côté de Pont MCP : identifiant, adresses et réglages sont distincts.
+
+## Installation
+
+1. Téléchargez `dist/pont-mcp-plus.zip`.
+2. Dans WordPress : **Extensions › Ajouter › Téléverser une extension**, choisissez le fichier, puis **Activer**.
+3. Ouvrez **Réglages › Pont MCP+** et copiez l'adresse du connecteur, par exemple
+   `https://apiculture.idlwt.com/wp-json/pont-mcp-plus/v1/mcp`.
+4. Dans claude.ai : **Paramètres › Connecteurs › Ajouter un connecteur personnalisé**. Collez
+   l'adresse, puis cliquez sur **Se connecter**. Une page de votre site s'ouvre : connectez-vous
+   en tant qu'administrateur et cliquez sur **Autoriser**.
+
+Si la connexion réussit mais que chaque appel répond « Authentification requise », votre
+hébergeur bloque l'en-tête `Authorization`. Cliquez alors sur le bouton
+**Corriger la transmission de l'en-tête Authorization** dans les réglages. L'extension tente
+déjà cette correction à l'activation.
+
+## Outils (41)
+
+| Domaine | Outils |
+|---|---|
+| Site | `site_overview`, `list_plugins`, `theme_info`, `fetch_site_url`, `activity_log`, `list_menus`, `add_menu_item`, `delete_menu_item` |
+| Contenus | `list_content`, `get_content` (brut, texte ou plan), `create_content`, `update_content`, `replace_in_content`, `find_in_content`, `trash_content`, `list_terms`, `create_term`, `get_meta`, `update_meta` |
+| Révisions | `list_revisions`, `restore_revision` |
+| Médias | `list_media` (y compris les images sans texte alternatif), `upload_media`, `update_media`, `insert_media`, `search_free_images` (Wikimedia Commons, avec licence et auteur) |
+| SEO | `get_seo`, `update_seo`, `seo_audit`. Compatible Yoast, Rank Math et SEOPress ; sans extension SEO, Pont MCP+ affiche lui-même la méta description et les balises Open Graph |
+| Design | `get_custom_css`, `update_custom_css`, `restore_custom_css` |
+| Annuaires | `directory_list_pages`, `directory_get_entries`, `check_links`, `directory_audit`, `directory_update_entry`, `directory_add_entry`, `directory_remove_entry`, `directory_move_entry`, `directory_apply_changes` |
+
+### Améliorations par rapport à Pont MCP
+
+- **Rédaction** : le texte fourni en HTML ou en Markdown est converti en vrais blocs Gutenberg
+  (titres, paragraphes, listes, citations, images, tableaux), modifiables bloc par bloc.
+- **Filet de sécurité** : chaque modification crée une révision de l'état précédent. Claude peut
+  la lister et la restaurer. Le journal des actions est consultable par Claude et dans les réglages.
+- **`replace_in_content`** vérifie le nombre d'occurrences attendu avant de remplacer, pour éviter
+  les remplacements involontaires.
+- **Annuaires** : lecture structurée des fiches (rubrique h2 › département h3 › organisme h4 ›
+  description et lien). Modification, ajout, suppression ou déplacement d'une fiche sans réécrire
+  la page. Un nouveau département est inséré à sa place selon son numéro. Un département vide est
+  retiré. L'option `dry_run` simule une modification avant de l'appliquer.
+- **Vérification des liens** depuis le serveur, en parallèle, avec un verdict pour chaque lien :
+  `ok`, `redirige`, `redirige_ailleurs`, `suspect` (domaine parqué ou à vendre),
+  `domaine_inexistant`, `a_verifier` (le site bloque les robots), `casse`, `injoignable`.
+  Le titre de la page est donné pour confirmer qu'il s'agit bien du même organisme.
+- **Niveaux d'accès** : lecture seule, brouillons ou complet. Les outils non autorisés ne sont même
+  pas présentés à Claude.
+- **Consignes supplémentaires** (ton éditorial, public visé…) transmises à Claude à chaque connexion.
+
+## Structure attendue des pages annuaire
+
+Les pages doivent utiliser l'éditeur de blocs :
+
+```
+h2  Formations professionnalisantes        ← rubrique
+h3  Département du Var (83)                 ← département (numéro entre parenthèses)
+h4  CFPPA de Hyères                         ← une fiche
+p   Description… <a href="https://…">https://…</a>
+```
+
+Une fiche se termine au paragraphe qui contient son lien. Le texte sans lien qui suit (par exemple
+une conclusion de page) n'est pas rattaché à la fiche.
+
+## Méthode de révision d'un annuaire avec Claude
+
+1. `directory_list_pages` pour obtenir la liste des pages.
+2. `directory_audit` sur une page, par tranches de 30 fiches, pour repérer les liens à problème.
+3. Pour chaque problème, Claude recherche sur le web la nouvelle adresse, ou la preuve que
+   l'organisme ou la formation n'existe plus.
+4. Corrections groupées avec `directory_apply_changes`, en indiquant la source dans `note`,
+   ce qui ne crée qu'une seule révision.
+5. Contrôle avec `check_links` (paramètre `id`), et retour arrière possible avec `restore_revision`.
+
+## Sécurité
+
+- OAuth 2.1 avec PKCE (S256) et enregistrement dynamique des clients. Les adresses de retour sont
+  limitées à claude.ai et claude.com (réglable).
+- Seul un administrateur peut autoriser l'accès. Les jetons sont stockés sous forme d'empreinte
+  (SHA-256), avec un jeton d'accès d'une heure et un jeton de renouvellement de 90 jours, renouvelé
+  à chaque usage.
+- La révocation se fait client par client dans les réglages.
+
+## Tests
+
+Le dossier `tests/` contient un test de bout en bout (WordPress local avec SQLite, serveur PHP
+intégré). Il couvre le parcours OAuth complet de claude.ai, puis les outils : annuaires, liens,
+rédaction, SEO, CSS, révisions et niveaux d'accès.
