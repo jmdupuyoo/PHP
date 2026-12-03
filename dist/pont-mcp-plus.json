@@ -1,0 +1,6 @@
+{
+  "version": "1.2.0",
+  "sha256": "d63e803470f91c2e59e2ec751ef6deb5cd696694cb8350b3b8eac7736fba2c4c",
+  "changelog": "Mises à jour autonomes : Pont MCP+ lit ses nouvelles versions dans le dépôt GitHub et les propose dans Tableau de bord › Mises à jour (ou via Claude : connector_version, connector_update, connector_rollback). Empreinte SHA-256 vérifiée, sauvegarde de la version remplacée.",
+  "published": "2026-12-03T09:00:26Z"
+}
