@@ -43,6 +43,7 @@ class PMCPP_Admin {
 			'instructions_extra' => isset( $_POST['instructions_extra'] ) ? sanitize_textarea_field( wp_unslash( $_POST['instructions_extra'] ) ) : '',
 			'update_source'      => isset( $_POST['update_source'] ) && 'manifest' === $_POST['update_source'] ? 'manifest' : 'github',
 			'update_repo'        => isset( $_POST['update_repo'] ) ? preg_replace( '#[^\w./-]#', '', wp_unslash( $_POST['update_repo'] ) ) : '',
+			'update_branch'      => isset( $_POST['update_branch'] ) ? preg_replace( '#[^\w./-]#', '', wp_unslash( $_POST['update_branch'] ) ) : '',
 			'update_manifest'    => isset( $_POST['update_manifest'] ) ? esc_url_raw( wp_unslash( $_POST['update_manifest'] ) ) : '',
 			'allow_self_update'  => empty( $_POST['allow_self_update'] ) ? 0 : 1,
 		) );
@@ -135,7 +136,9 @@ class PMCPP_Admin {
 						}
 						?></p>
 						<label><input type="radio" name="update_source" value="github" <?php checked( $s['update_source'], 'github' ); ?>> Releases GitHub du dépôt</label>
-						<input type="text" name="update_repo" class="regular-text code" value="<?php echo esc_attr( $s['update_repo'] ); ?>" placeholder="propriétaire/dépôt"><br>
+						<input type="text" name="update_repo" class="regular-text code" value="<?php echo esc_attr( $s['update_repo'] ); ?>" placeholder="propriétaire/dépôt">
+						branche <input type="text" name="update_branch" class="regular-text code" style="width:16em" value="<?php echo esc_attr( $s['update_branch'] ); ?>" placeholder="branche par défaut"><br>
+						<span class="description" style="margin-left:24px">Releases GitHub en priorité ; à défaut, fichiers <code>dist/pont-mcp-plus.json</code> et <code>.zip</code> de la branche.</span><br>
 						<label style="display:inline-block;margin:6px 0 0 24px">Jeton GitHub (dépôt privé, lecture seule) :
 							<input type="password" name="update_token" class="regular-text" autocomplete="new-password" placeholder="<?php echo $s['update_token'] ? '•••••••• enregistré — laisser vide pour le conserver' : 'github_pat_…'; ?>"></label>
 						<?php if ( $s['update_token'] ) : ?><label><input type="checkbox" name="update_token_clear" value="1"> effacer</label><?php endif; ?><br>

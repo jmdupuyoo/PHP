@@ -27,6 +27,7 @@ class PMCPP_Settings {
 			'instructions_extra' => '',
 			'update_source'      => 'github',
 			'update_repo'        => 'jmdupuyoo/PHP',
+			'update_branch'      => 'claude/elegant-mayer-teguyy',
 			'update_token'       => '',
 			'update_manifest'    => '',
 			'allow_self_update'  => 1,

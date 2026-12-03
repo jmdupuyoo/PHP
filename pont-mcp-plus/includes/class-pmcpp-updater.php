@@ -131,11 +131,46 @@ class PMCPP_Updater {
 			return $resp;
 		}
 		$code = wp_remote_retrieve_response_code( $resp );
+		if ( 200 === $code ) {
+			$info = self::parse_release( (array) json_decode( wp_remote_retrieve_body( $resp ), true ) );
+			if ( $info ) {
+				return $info;
+			}
+		} elseif ( 404 !== $code ) {
+			return new WP_Error( 'pmcpp_github', self::github_error( $code ) );
+		}
+		// Pas de release : version publiée directement dans le dépôt (dist/pont-mcp-plus.json + .zip).
+		return self::from_github_branch( $repo );
+	}
+
+	public static function contents_url( $repo, $path ) {
+		$branch = trim( (string) PMCPP_Settings::get( 'update_branch' ) );
+		$url    = 'https://api.github.com/repos/' . $repo . '/contents/' . $path;
+		return '' !== $branch ? add_query_arg( 'ref', rawurlencode( $branch ), $url ) : $url;
+	}
+
+	private static function from_github_branch( $repo ) {
+		$resp = wp_remote_get( self::contents_url( $repo, 'dist/pont-mcp-plus.json' ), array( 'timeout' => 20, 'headers' => self::github_headers( 'application/vnd.github.raw' ) ) );
+		if ( is_wp_error( $resp ) ) {
+			return $resp;
+		}
+		$code = wp_remote_retrieve_response_code( $resp );
 		if ( 200 !== $code ) {
 			return new WP_Error( 'pmcpp_github', self::github_error( $code ) );
 		}
-		$info = self::parse_release( (array) json_decode( wp_remote_retrieve_body( $resp ), true ) );
-		return $info ? $info : new WP_Error( 'pmcpp_asset', 'La dernière version publiée ne contient pas de fichier ' . self::ASSET . '.' );
+		$data = json_decode( wp_remote_retrieve_body( $resp ), true );
+		if ( empty( $data['version'] ) ) {
+			return new WP_Error( 'pmcpp_manifest', 'dist/pont-mcp-plus.json invalide dans le dépôt.' );
+		}
+		return array(
+			'version'    => (string) $data['version'],
+			'package'    => self::contents_url( $repo, 'dist/' . self::ASSET ),
+			'changelog'  => isset( $data['changelog'] ) ? (string) $data['changelog'] : '',
+			'published'  => isset( $data['published'] ) ? (string) $data['published'] : '',
+			'sha256'     => isset( $data['sha256'] ) ? strtolower( (string) $data['sha256'] ) : '',
+			'source'     => 'github-branch',
+			'prerelease' => false,
+		);
 	}
 
 	private static function from_manifest() {
@@ -215,7 +250,8 @@ class PMCPP_Updater {
 	/** Télécharge nous-mêmes nos paquets (authentification GitHub, vérification de l'empreinte). */
 	public static function pre_download( $reply, $package, $upgrader ) {
 		$info = get_site_transient( self::CACHE );
-		$ours = ( is_array( $info ) && $package === $info['package'] ) || 0 === strpos( (string) $package, 'https://api.github.com/repos/' . PMCPP_Settings::get( 'update_repo' ) . '/releases/assets/' );
+		$prefix = 'https://api.github.com/repos/' . PMCPP_Settings::get( 'update_repo' ) . '/';
+		$ours   = ( is_array( $info ) && $package === $info['package'] ) || 0 === strpos( (string) $package, $prefix . 'releases/assets/' ) || 0 === strpos( (string) $package, $prefix . 'contents/dist/' );
 		if ( ! $ours ) {
 			return $reply;
 		}
@@ -229,6 +265,23 @@ class PMCPP_Updater {
 	 * @return string|WP_Error Chemin du fichier.
 	 */
 	public static function download( $package, $sha256 = '' ) {
+		if ( 0 === strpos( $package, 'https://api.github.com/' ) && false !== strpos( $package, '/contents/' ) ) {
+			// Fichier du dépôt : l'API le renvoie directement (jusqu'à 100 Mo).
+			$resp = wp_remote_get( $package, array( 'timeout' => 60, 'headers' => self::github_headers( 'application/vnd.github.raw' ) ) );
+			if ( is_wp_error( $resp ) ) {
+				return $resp;
+			}
+			$code = wp_remote_retrieve_response_code( $resp );
+			if ( 200 !== $code ) {
+				return new WP_Error( 'pmcpp_download', self::github_error( $code ) );
+			}
+			if ( ! function_exists( 'wp_tempnam' ) ) {
+				require_once ABSPATH . 'wp-admin/includes/file.php';
+			}
+			$tmp = wp_tempnam( self::ASSET );
+			file_put_contents( $tmp, wp_remote_retrieve_body( $resp ) );
+			return self::verify( $tmp, $sha256 );
+		}
 		if ( 0 === strpos( $package, 'https://api.github.com/' ) ) {
 			// 1) Demande à l'API ; GitHub répond par une redirection vers une adresse signée.
 			$resp = wp_remote_get( $package, array( 'timeout' => 30, 'redirection' => 0, 'headers' => self::github_headers( 'application/octet-stream' ) ) );
@@ -240,6 +293,7 @@ class PMCPP_Updater {
 				// 2) Adresse signée : on n'y envoie surtout pas le jeton.
 				$package = wp_remote_retrieve_header( $resp, 'location' );
 			} elseif ( 200 === $code ) {
+				require_once ABSPATH . 'wp-admin/includes/file.php';
 				$tmp = wp_tempnam( self::ASSET );
 				file_put_contents( $tmp, wp_remote_retrieve_body( $resp ) );
 				return self::verify( $tmp, $sha256 );

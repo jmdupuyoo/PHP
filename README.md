@@ -57,7 +57,7 @@ déjà cette correction à l'activation.
   pas présentés à Claude.
 - **Consignes supplémentaires** (ton éditorial, public visé…) transmises à Claude à chaque connexion.
 
-## Mises à jour automatiques (depuis la version 1.1.0)
+## Mises à jour automatiques (depuis la version 1.2.0)
 
 Pont MCP+ va chercher lui-même ses nouvelles versions dans les **releases GitHub** du dépôt
 (`jmdupuyoo/PHP` par défaut).
@@ -80,7 +80,9 @@ Pont MCP+ va chercher lui-même ses nouvelles versions dans les **releases GitHu
 4. Collez le jeton dans *Réglages › Pont MCP+ › Mises à jour*. Ne le collez jamais dans une conversation.
 
 **Publier une version** (développeur) : augmenter la version dans `pont-mcp-plus/pont-mcp-plus.php`
-(en-tête et constante), puis lancer `tools/release.sh "Notes de version"`.
+(en-tête et constante), puis lancer `tools/release.sh "Notes de version"` : le script construit
+`dist/pont-mcp-plus.zip` et `dist/pont-mcp-plus.json` (version, empreinte, notes) et les pousse sur la branche
+suivie par les sites (réglage « branche »). Une release GitHub contenant `pont-mcp-plus.zip` est prioritaire si elle existe.
 
 Autre source possible : un **manifeste JSON** public
 (`{"version": "1.2.0", "package": "https://…/pont-mcp-plus.zip", "sha256": "…", "changelog": "…"}`).
