@@ -1,6 +1,6 @@
 {
-  "version": "1.3.0",
-  "sha256": "f4b679b29a681958c4e12d9adff0d043fd38abd2044791d9583f92176caf5404",
-  "changelog": "Audit des liens : domaines à vendre, sites vides, domaines repris (casino, paris) et pages sans rapport avec l'organisme détectés. Fiches rangées dans un bloc Groupe reconnues. Liens d'une liste modifiables ou retirables un par un (remove_url). Remplacement vide accepté par replace_in_content.",
-  "published": "2026-12-03T09:41:25Z"
+  "version": "1.3.1",
+  "sha256": "943c0a9cffb57befdf31c0d350aa15a6642fd9f14add42090ba671354b6769a3",
+  "changelog": "Correctif : les sites des CFPPA, lycées agricoles et organismes qui parlent de « spécialisation » ne sont plus classés à tort « detourne (cialis) ». Les indices de domaine repris (casino, paris, cialis…) sont désormais cherchés en mots entiers.",
+  "published": "2026-12-03T10:14:04Z"
 }

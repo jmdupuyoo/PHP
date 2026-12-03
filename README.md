@@ -134,6 +134,7 @@ Depuis la version 1.3 :
 
 ## Historique
 
+- **1.3.1** : les indices de domaine détourné (casino, cialis…) ne sont plus cherchés qu'en mots entiers. « spécialisation » ne déclenche plus « cialis » et « escorte » ne déclenche plus « escort » : fin des faux `detourne` sur les CFPPA, lycées agricoles et autres pages qui parlent de certificat de spécialisation.
 - **1.3.0** : domaines à vendre, sites vides, domaines repris (casino…) et pages sans rapport avec
   l'organisme détectés par l'audit ; fiches dans un bloc Groupe ; liens de liste modifiables ou
   retirables un par un ; remplacement vide dans `replace_in_content`.
