@@ -1,6 +1,6 @@
 {
-  "version": "1.3.0",
-  "sha256": "f4b679b29a681958c4e12d9adff0d043fd38abd2044791d9583f92176caf5404",
-  "changelog": "Audit des liens : domaines à vendre, sites vides, domaines repris (casino, paris) et pages sans rapport avec l'organisme détectés. Fiches rangées dans un bloc Groupe reconnues. Liens d'une liste modifiables ou retirables un par un (remove_url). Remplacement vide accepté par replace_in_content.",
-  "published": "2026-12-03T09:41:25Z"
+  "version": "1.3.1",
+  "sha256": "a7b04ebe7155d360f7bd3439a2250e7f0e69cb1fd2f535e6be28af2901284b4f",
+  "changelog": "Pages lourdes (Wix, Squarespace…) lues en entier : plus de faux hors_sujet. Nouveau verdict erreur_serveur pour un site qui s'affiche malgré un code HTTP 5xx.",
+  "published": "2026-12-03T10:45:12Z"
 }
