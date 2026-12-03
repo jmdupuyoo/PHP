@@ -49,7 +49,8 @@ déjà cette correction à l'activation.
   retiré. L'option `dry_run` simule une modification avant de l'appliquer.
 - **Vérification des liens** depuis le serveur, en parallèle, avec un verdict pour chaque lien :
   `ok`, `redirige`, `redirige_ailleurs`, `suspect` (domaine parqué ou à vendre),
-  `domaine_inexistant`, `a_verifier` (le site bloque les robots), `casse`, `injoignable`.
+  `domaine_inexistant`, `certificat_invalide` (site en ligne mais certificat HTTPS expiré),
+  `a_verifier` (le site bloque les robots, réseau social ou page de connexion), `casse`, `injoignable`.
   Le titre de la page est donné pour confirmer qu'il s'agit bien du même organisme.
 - **Niveaux d'accès** : lecture seule, brouillons ou complet. Les outils non autorisés ne sont même
   pas présentés à Claude.

@@ -14,7 +14,7 @@ class PMCPP_Links {
 	/** Indices de domaine expiré, parqué ou à vendre. */
 	const PARKED_HINTS = array(
 		'domain is for sale', 'this domain is for sale', 'buy this domain', 'domain may be for sale', 'domaine est à vendre',
-		'ce nom de domaine', 'nom de domaine à vendre', 'domain has expired', 'domaine a expiré', 'domaine expiré',
+		'ce nom de domaine', 'nom de domaine à vendre', 'nom de domaine est disponible', 'domaine est disponible', 'webexpire', 'domain has expired', 'domaine a expiré', 'domaine expiré',
 		'parked free', 'parkingcrew', 'sedoparking', 'sedo.com', 'hugedomains', 'dan.com', 'afternic', 'bodis.com',
 		'domain parking', 'site en construction', 'website coming soon', 'under construction', 'account suspended',
 		'compte suspendu', 'this site can’t be reached', 'default web site page', 'welcome to nginx', 'it works!',
@@ -95,6 +95,26 @@ class PMCPP_Links {
 				$class = null; // Repli séquentiel.
 			}
 		}
+		// Certificat expiré ou invalide : on relit la page sans vérification pour juger de son contenu.
+		foreach ( $valid as $i => $url ) {
+			if ( isset( $results[ $i ]['error'] ) && preg_match( '/ssl|certificate|certificat/i', $results[ $i ]['error'] ) ) {
+				$ssl_error = $results[ $i ]['error'];
+				$resp      = wp_safe_remote_get( $url, array( 'timeout' => $timeout, 'redirection' => 8, 'user-agent' => self::UA, 'limit_response_size' => 200000, 'sslverify' => false ) );
+				if ( ! is_wp_error( $resp ) ) {
+					$final = $url;
+					if ( isset( $resp['http_response'] ) && is_object( $resp['http_response'] ) && method_exists( $resp['http_response'], 'get_response_object' ) ) {
+						$final = $resp['http_response']->get_response_object()->url;
+					}
+					$results[ $i ] = array(
+						'status'    => (int) wp_remote_retrieve_response_code( $resp ),
+						'final_url' => $final,
+						'body'      => (string) wp_remote_retrieve_body( $resp ),
+						'redirects' => $final !== $url ? 1 : 0,
+						'ssl_error' => $ssl_error,
+					);
+				}
+			}
+		}
 		foreach ( $valid as $i => $url ) {
 			if ( isset( $results[ $i ] ) ) {
 				continue;
@@ -161,12 +181,22 @@ class PMCPP_Links {
 			}
 		}
 
-		$s = $r['status'];
-		if ( $s >= 200 && $s < 300 ) {
-			if ( $parked ) {
-				$res['verdict'] = 'suspect';
-				$res['detail']  = 'Page joignable mais semble parquée/expirée (' . implode( ', ', array_slice( $parked, 0, 3 ) ) . ')';
-			} elseif ( $domain_changed ) {
+		$s           = $r['status'];
+		$final_host  = self::host( isset( $res['final_url'] ) ? $res['final_url'] : $url );
+		$social      = (bool) preg_match( '/(^|\.)(facebook|instagram|linkedin|twitter|x)\.com$/', $final_host );
+		$login_wall  = isset( $res['final_url'] ) && preg_match( '#/(login|signin|connexion|auth)\b#i', $res['final_url'] );
+		if ( $parked ) {
+			// Quel que soit le code HTTP : une page « domaine à vendre » signifie que le site a disparu.
+			$res['verdict'] = 'suspect';
+			$res['detail']  = 'Domaine expiré, parqué ou à vendre (' . implode( ', ', array_slice( $parked, 0, 3 ) ) . ') : l’organisme a probablement changé d’adresse ou cessé son activité.';
+		} elseif ( $social || $login_wall ) {
+			$res['verdict'] = 'a_verifier';
+			$res['detail']  = 'Réseau social ou page protégée par une connexion : impossible à vérifier automatiquement. Chercher un site officiel à la place si possible.';
+		} elseif ( ! empty( $r['ssl_error'] ) && $s >= 200 && $s < 400 ) {
+			$res['verdict'] = 'certificat_invalide';
+			$res['detail']  = 'Site en ligne mais certificat HTTPS expiré ou invalide (les visiteurs voient une alerte de sécurité) : site probablement peu entretenu, vérifier que l’organisme est toujours actif. (' . $r['ssl_error'] . ')';
+		} elseif ( $s >= 200 && $s < 300 ) {
+			if ( $domain_changed ) {
 				$res['verdict'] = 'redirige_ailleurs';
 				$res['detail']  = 'Redirection vers un autre domaine : à vérifier, puis remplacer le lien par l’adresse finale si c’est le même organisme.';
 			} elseif ( isset( $res['final_url'] ) ) {
