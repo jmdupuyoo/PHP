@@ -151,6 +151,8 @@ $v = function ( $title, $text, $kw = array() ) use ( $m, $page ) {
 	return $m->invoke( null, 'https://x.example/', $page( $title, $text ), $kw )['verdict'];
 };
 ok( 'detourne' === $v( 'WinAirlines - Casino et Paris Sportifs en Ligne', $long, PMCPP_Links::keywords( 'Abeilles et sagesse' ) ), 'casino : detourne' );
+ok( 'ok' === $v( 'Campus agro-environnemental 62', 'Certificat de spécialisation, formations spécialisées, escorte du troupeau. ' . $long ), '« spécialisation » / « escorte » : pas de faux detourne (1.3.1)' );
+ok( 'detourne' === $v( 'Pharmacie', 'Acheter du cialis et du viagra sans ordonnance. ' . $long, PMCPP_Links::keywords( 'Abeilles et sagesse' ) ), 'cialis en mot entier : detourne' );
 ok( 'suspect' === $v( 'abeille-finisterienne.fr est à vendre', $long, PMCPP_Links::keywords( 'L’abeille finistérienne' ) ), '« est à vendre » dans le titre : suspect' );
 ok( 'suspect' === $v( 'Domain for sale', 'Buy now' ), '« Domain for sale » : suspect' );
 ok( 'suspect' === $v( 'Mon blog', 'Bonjour tout le monde ! Bienvenue sur WordPress.' ), 'WordPress vide : suspect' );

@@ -252,6 +252,28 @@ class PMCPP_Links {
 		return array_values( array_unique( $out ) );
 	}
 
+	/**
+	 * Indices de domaine détourné présents dans le texte, en mots entiers : « cialis » ne doit pas être trouvé
+	 * dans « spécialisation », ni « escort » dans « escorte ».
+	 *
+	 * @param string $lower Texte de la page en minuscules.
+	 * @return string[] Indices trouvés.
+	 */
+	public static function hijack_hints( $lower ) {
+		$found = array();
+		foreach ( self::HIJACK_HINTS as $hint ) {
+			$hit = preg_match( '/(?<![\p{L}\p{N}])' . preg_quote( $hint, '/' ) . '(?![\p{L}\p{N}])/u', $lower );
+			if ( false === $hit ) {
+				// Page mal encodée (UTF-8 invalide) : limites de mots à l'octet, les lettres accentuées comptent comme lettres.
+				$hit = preg_match( '/(?<![a-z0-9\x80-\xff])' . preg_quote( $hint, '/' ) . '(?![a-z0-9\x80-\xff])/', $lower );
+			}
+			if ( $hit ) {
+				$found[] = $hint;
+			}
+		}
+		return $found;
+	}
+
 	/** La page (texte, titre ou nom de domaine) cite-t-elle l'un des mots attendus ? */
 	private static function mentions( array $expect, $text, array $hosts ) {
 		$text  = str_replace( '.', '', $text ); // « F.R.P.L.A. » → « frpla »
@@ -292,12 +314,7 @@ class PMCPP_Links {
 				$parked[] = $hint;
 			}
 		}
-		$hijack = array();
-		foreach ( self::HIJACK_HINTS as $hint ) {
-			if ( false !== strpos( $lower, $hint ) ) {
-				$hijack[] = $hint;
-			}
-		}
+		$hijack = self::hijack_hints( $lower );
 		$ltitle      = mb_strtolower( $title );
 		$empty_title = array();
 		foreach ( self::EMPTY_TITLE_HINTS as $hint ) {
