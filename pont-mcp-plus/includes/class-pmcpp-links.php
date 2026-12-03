@@ -89,38 +89,32 @@ class PMCPP_Links {
 			}
 		}
 		if ( $class && method_exists( $class, 'request_multiple' ) && $valid ) {
-			$requests = array();
-			foreach ( $valid as $i => $url ) {
-				$requests[ $i ] = array(
-					'url'     => $url,
-					'type'    => 'GET',
-					'headers' => array( 'Accept' => 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.8', 'Accept-Language' => 'fr-FR,fr;q=0.9,en;q=0.5' ),
-				);
-			}
-			$options = array(
-				'timeout'          => $timeout,
-				'connect_timeout'  => min( 10, $timeout ),
-				'follow_redirects' => true,
-				'redirects'        => 8,
-				'useragent'        => self::UA,
-				'verify'           => ABSPATH . WPINC . '/certificates/ca-bundle.crt',
-			);
-			try {
-				$responses = call_user_func( array( $class, 'request_multiple' ), $requests, $options );
-				foreach ( $responses as $i => $resp ) {
-					if ( $resp instanceof Exception ) {
-						$results[ $i ] = array( 'error' => $resp->getMessage() );
-					} else {
-						$results[ $i ] = array(
-							'status'    => (int) $resp->status_code,
-							'final_url' => (string) $resp->url,
-							'body'      => substr( (string) $resp->body, 0, 200000 ),
-							'redirects' => (int) $resp->redirects,
-						);
-					}
-				}
-			} catch ( Exception $e ) {
+			$batch = self::fetch_multiple( $class, $valid, $timeout );
+			if ( null === $batch ) {
 				$class = null; // Repli séquentiel.
+			} else {
+				$results = $batch + $results;
+			}
+		}
+		// Délai dépassé : serveur lent ou momentanément saturé. Seconde tentative (en parallèle si possible) avec un délai plus long.
+		$slow = array();
+		foreach ( $valid as $i => $url ) {
+			if ( isset( $results[ $i ]['error'] ) && self::is_timeout( $results[ $i ]['error'] ) ) {
+				$slow[ $i ] = $url;
+			}
+		}
+		if ( $slow ) {
+			$retry_timeout = min( 30, $timeout + 10 );
+			$batch         = ( $class && method_exists( $class, 'request_multiple' ) ) ? self::fetch_multiple( $class, $slow, $retry_timeout ) : null;
+			foreach ( $slow as $i => $url ) {
+				$first = $results[ $i ]['error'];
+				if ( null !== $batch && isset( $batch[ $i ] ) ) {
+					$again = $batch[ $i ];
+				} else {
+					$again = self::fetch_one( $url, $retry_timeout );
+				}
+				$again['retried'] = $first;
+				$results[ $i ]    = $again;
 			}
 		}
 		// Certificat expiré ou invalide : on relit la page sans vérification pour juger de son contenu.
@@ -144,31 +138,82 @@ class PMCPP_Links {
 			}
 		}
 		foreach ( $valid as $i => $url ) {
-			if ( isset( $results[ $i ] ) ) {
-				continue;
+			if ( ! isset( $results[ $i ] ) ) {
+				$results[ $i ] = self::fetch_one( $url, $timeout );
 			}
-			$resp = wp_safe_remote_get( $url, array(
-				'timeout'             => $timeout,
-				'redirection'         => 8,
-				'user-agent'          => self::UA,
-				'limit_response_size' => 200000,
-			) );
-			if ( is_wp_error( $resp ) ) {
-				$results[ $i ] = array( 'error' => $resp->get_error_message() );
-				continue;
-			}
-			$final = $url;
-			if ( isset( $resp['http_response'] ) && is_object( $resp['http_response'] ) && method_exists( $resp['http_response'], 'get_response_object' ) ) {
-				$final = $resp['http_response']->get_response_object()->url;
-			}
-			$results[ $i ] = array(
-				'status'    => (int) wp_remote_retrieve_response_code( $resp ),
-				'final_url' => $final,
-				'body'      => (string) wp_remote_retrieve_body( $resp ),
-				'redirects' => $final !== $url ? 1 : 0,
-			);
 		}
 		return $results;
+	}
+
+	/**
+	 * Requêtes parallèles avec la bibliothèque Requests.
+	 *
+	 * @return array|null Réponses brutes par index, ou null si la bibliothèque a échoué.
+	 */
+	private static function fetch_multiple( $class, array $urls, $timeout ) {
+		$requests = array();
+		foreach ( $urls as $i => $url ) {
+			$requests[ $i ] = array(
+				'url'     => $url,
+				'type'    => 'GET',
+				'headers' => array( 'Accept' => 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.8', 'Accept-Language' => 'fr-FR,fr;q=0.9,en;q=0.5' ),
+			);
+		}
+		$options = array(
+			'timeout'          => $timeout,
+			'connect_timeout'  => min( 10, $timeout ),
+			'follow_redirects' => true,
+			'redirects'        => 8,
+			'useragent'        => self::UA,
+			'verify'           => ABSPATH . WPINC . '/certificates/ca-bundle.crt',
+		);
+		try {
+			$responses = call_user_func( array( $class, 'request_multiple' ), $requests, $options );
+		} catch ( Exception $e ) {
+			return null;
+		}
+		$out = array();
+		foreach ( $responses as $i => $resp ) {
+			if ( $resp instanceof Exception ) {
+				$out[ $i ] = array( 'error' => $resp->getMessage() );
+			} else {
+				$out[ $i ] = array(
+					'status'    => (int) $resp->status_code,
+					'final_url' => (string) $resp->url,
+					'body'      => substr( (string) $resp->body, 0, 200000 ),
+					'redirects' => (int) $resp->redirects,
+				);
+			}
+		}
+		return $out;
+	}
+
+	/** Requête unique par l'API HTTP de WordPress. */
+	private static function fetch_one( $url, $timeout ) {
+		$resp = wp_safe_remote_get( $url, array(
+			'timeout'             => $timeout,
+			'redirection'         => 8,
+			'user-agent'          => self::UA,
+			'limit_response_size' => 200000,
+		) );
+		if ( is_wp_error( $resp ) ) {
+			return array( 'error' => $resp->get_error_message() );
+		}
+		$final = $url;
+		if ( isset( $resp['http_response'] ) && is_object( $resp['http_response'] ) && method_exists( $resp['http_response'], 'get_response_object' ) ) {
+			$final = $resp['http_response']->get_response_object()->url;
+		}
+		return array(
+			'status'    => (int) wp_remote_retrieve_response_code( $resp ),
+			'final_url' => $final,
+			'body'      => (string) wp_remote_retrieve_body( $resp ),
+			'redirects' => $final !== $url ? 1 : 0,
+		);
+	}
+
+	/** Le message d'erreur signale-t-il un délai dépassé (cURL 28, « timed out ») ? */
+	public static function is_timeout( $error ) {
+		return (bool) preg_match( '/timed?\s*out|cURL error 28\b|^28\s|délai/i', (string) $error );
 	}
 
 	/** Contrôle syntaxique d'une URL http(s), sans requête réseau. */
@@ -250,9 +295,15 @@ class PMCPP_Links {
 
 	private static function analyse( $url, array $r, array $expect = array() ) {
 		$res = array( 'url' => $url );
+		if ( ! empty( $r['retried'] ) ) {
+			$res['retried'] = true; // Délai dépassé à la première requête, relancée automatiquement.
+		}
 		if ( isset( $r['error'] ) ) {
 			$res['verdict'] = isset( $r['verdict'] ) ? $r['verdict'] : 'injoignable';
 			$res['detail']  = $r['error'];
+			if ( ! empty( $r['retried'] ) ) {
+				$res['detail'] .= ' (après une seconde tentative avec un délai plus long ; première erreur : ' . $r['retried'] . ')';
+			}
 			return $res;
 		}
 		$res['status'] = $r['status'];

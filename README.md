@@ -134,6 +134,7 @@ Depuis la version 1.3 :
 
 ## Historique
 
+- **1.3.2** : relance automatique des liens en délai dépassé. Une page qui ne répond pas dans le délai réglé (erreur cURL 28) est redemandée une seconde fois, en parallèle, avec 10 secondes de plus (30 s au maximum). Fini les faux `injoignable` dus à un serveur momentanément lent. Le résultat porte `retried: true`, et un échec après la seconde tentative est signalé dans le détail.
 - **1.3.1** : les indices de domaine détourné (casino, cialis…) ne sont plus cherchés qu'en mots entiers. « spécialisation » ne déclenche plus « cialis » et « escorte » ne déclenche plus « escort » : fin des faux `detourne` sur les CFPPA, lycées agricoles et autres pages qui parlent de certificat de spécialisation.
 - **1.3.0** : domaines à vendre, sites vides, domaines repris (casino…) et pages sans rapport avec
   l'organisme détectés par l'audit ; fiches dans un bloc Groupe ; liens de liste modifiables ou

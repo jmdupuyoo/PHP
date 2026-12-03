@@ -159,6 +159,12 @@ ok( 'suspect' === $v( 'Mon blog', 'Bonjour tout le monde ! Bienvenue sur WordPre
 ok( 'hors_sujet' === $v( 'Facta et verba', 'Cybersécurité et conseil aux entreprises. ' . $long, PMCPP_Links::keywords( 'L’abeille au naturel' ) ), 'page sans rapport : hors_sujet' );
 ok( 'ok' === $v( 'Domaine des Peyriès', 'Les ruchers du sud-ouest, stages. ' . $long, PMCPP_Links::keywords( 'Les ruchers du sud-ouest' ) ), '« Domaine » dans un titre légitime : ok' );
 ok( 'ok' === $v( 'Accueil', '', PMCPP_Links::keywords( 'Union apicole 70' ) ), 'page sans texte (site JavaScript) : pas de faux hors_sujet' );
+ok( PMCPP_Links::is_timeout( 'cURL error 28: Operation timed out after 12001 milliseconds with 0 bytes received' ) && PMCPP_Links::is_timeout( '28 Connection timed out after 12245 milliseconds' ), 'délai dépassé reconnu (cURL 28)' );
+ok( ! PMCPP_Links::is_timeout( 'cURL error 6: Could not resolve host: x.example' ) && ! PMCPP_Links::is_timeout( 'cURL error 60: SSL certificate problem' ), 'autres erreurs : pas de relance' );
+$retry = $m->invoke( null, 'https://x.example/', array( 'error' => 'cURL error 28: Operation timed out', 'retried' => '28 Connection timed out after 12245 milliseconds' ) );
+ok( 'injoignable' === $retry['verdict'] && ! empty( $retry['retried'] ) && false !== strpos( $retry['detail'], 'seconde tentative' ), 'échec après relance : signalé dans le détail' );
+$retry = $m->invoke( null, 'https://x.example/', $page( 'Rucher école', 'Cours d’apiculture. ' . $long ) + array( 'retried' => '28 Connection timed out' ), PMCPP_Links::keywords( 'Rucher école' ) );
+ok( 'ok' === $retry['verdict'] && ! empty( $retry['retried'] ), 'réussite après relance : ok, marquée retried' );
 ok( in_array( 'api82', PMCPP_Links::keywords( 'API82 - Association apicole de Tarn-et-Garonne' ), true ), 'mots-clés : sigle avec chiffres retenu' );
 
 /* 5. replace_in_content avec chaîne vide */

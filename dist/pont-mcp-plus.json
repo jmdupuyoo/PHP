@@ -1,6 +1,6 @@
 {
-  "version": "1.3.1",
-  "sha256": "943c0a9cffb57befdf31c0d350aa15a6642fd9f14add42090ba671354b6769a3",
-  "changelog": "Correctif : les sites des CFPPA, lycées agricoles et organismes qui parlent de « spécialisation » ne sont plus classés à tort « detourne (cialis) ». Les indices de domaine repris (casino, paris, cialis…) sont désormais cherchés en mots entiers.",
-  "published": "2026-12-03T10:14:04Z"
+  "version": "1.3.2",
+  "sha256": "5140b4ec99ef9d9214040dcc2a3ccfbef27ee79d1665fc5d40672ff28a7782c6",
+  "changelog": "Les liens en délai dépassé sont relancés automatiquement une seconde fois, avec un délai plus long : moins de faux « injoignable » quand un serveur est momentanément lent.",
+  "published": "2026-12-03T10:37:09Z"
 }
