@@ -1,6 +1,6 @@
 {
-  "version": "1.3.2",
-  "sha256": "a35f03979be3c3805f0e8c3728be7be5c99a796d2cfb2f817321c55f39d040da",
-  "changelog": "Pages lourdes (Wix, Squarespace…) lues en entier : plus de faux hors_sujet. Nouveau verdict erreur_serveur pour un site qui s'affiche malgré un code HTTP 5xx. Inclut la 1.3.1 (indices de domaine détourné cherchés en mots entiers).",
-  "published": "2026-12-03T10:46:37Z"
+  "version": "1.3.3",
+  "sha256": "c3016a8230cb55d7c0442f2260e8508f7564f145036d47422c9aea8dfb130081",
+  "changelog": "Correction : une nouvelle adresse qui prolonge l'ancienne (https://site.fr/ vers https://site.fr/formation/) n'est plus doublée lors d'un remplacement de lien.",
+  "published": "2026-12-03T10:59:47Z"
 }
