@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Pont MCP+
  * Description:       Connecteur MCP (Model Context Protocol) pour Claude : rédaction, pages, médias, SEO, CSS, plus des outils d'annuaire (fiches de formations, vérification des liens), un journal des actions et la restauration des versions.
- * Version:           1.3.2
+ * Version:           1.3.3
  * Requires at least: 5.6
  * Requires PHP:      7.2
  * Author:            IDLWT
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PMCPP_VERSION', '1.3.2' );
+define( 'PMCPP_VERSION', '1.3.3' );
 define( 'PMCPP_FILE', __FILE__ );
 define( 'PMCPP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PMCPP_REST_NS', 'pont-mcp-plus/v1' );

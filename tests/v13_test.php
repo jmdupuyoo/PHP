@@ -129,6 +129,17 @@ ok( false !== strpos( $c, 'has-background' ) && false !== strpos( $c, 'Encart pr
 $again = new PMCPP_Directory( get_post( $id ) );
 ok( 4 === count( $again->analyse()['entries'] ) && 0 === $again->unwrapped, 'structure relue après enregistrement (groupe déjà retiré)' );
 
+/* 2 bis. Nouvelle adresse qui prolonge l'ancienne : pas de doublement (1.3.3) */
+pmcpp_directory_apply( $id, array(
+	array( 'action' => 'update', 'key' => 'mes-abeilles', 'old_url' => 'https://mesabeilles.example/', 'new_url' => 'https://mesabeilles.example/index.php/formation/' ),
+	array( 'action' => 'update', 'key' => 'asad-49', 'old_url' => 'https://www.labeille49.fr/', 'new_url' => 'https://www.labeille49.fr/ruchers-ecoles' ),
+), false, 'test' );
+$c = get_post( $id )->post_content;
+ok( false !== strpos( $c, 'href="https://mesabeilles.example/index.php/formation/"' ) && false !== strpos( $c, '>https://mesabeilles.example/index.php/formation</a>' ) && false === strpos( $c, 'formation/index.php' ), 'adresse prolongée (avec /) : lien et texte remplacés une seule fois' );
+ok( 2 === substr_count( $c, 'https://www.labeille49.fr/ruchers-ecoles' ) && false === strpos( $c, 'ruchers-ecolesruchers' ) && false === strpos( $c, 'ruchers-ecoles/ruchers' ), 'adresse prolongée (sans / final) : pas de doublement' );
+ok( 'https://x.fr/a' === PMCPP_Directory::replace_rest( 'https://x.fr/a/b', 'https://x.fr/a/b', 'https://x.fr/a' ), 'adresse raccourcie : remplacement normal' );
+ok( 'voir https://x.fr/a/b et https://x.fr/a/b' === PMCPP_Directory::replace_rest( 'voir https://x.fr/a et https://x.fr/a/b', 'https://x.fr/a', 'https://x.fr/a/b' ), 'replace_rest : ancienne remplacée, nouvelle déjà présente intacte' );
+
 /* 3. Une description ne doit pas effacer une liste sans accord */
 $err = '';
 try {

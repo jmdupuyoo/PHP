@@ -135,6 +135,9 @@ Depuis la version 1.3 :
 
 ## Historique
 
+- **1.3.3** : correction d'un bogue de `old_url`/`new_url` : quand la nouvelle adresse prolongeait
+  l'ancienne (`https://site.fr/` → `https://site.fr/formation/`), elle était remplacée deux fois
+  (`…/formation/formation/`).
 - **1.3.2** : les pages lourdes (Wix, Squarespace…) sont lues en entier, scripts retirés, ce qui
   supprime les faux `hors_sujet` ; nouveau verdict `erreur_serveur` pour un site qui s'affiche malgré
   un code HTTP 5xx.

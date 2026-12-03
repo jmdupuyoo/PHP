@@ -94,6 +94,35 @@ class PMCPP_Directory {
 		return preg_match( '#<h([1-6])#i', $block['innerHTML'], $m ) ? (int) $m[1] : 2;
 	}
 
+	/**
+	 * Remplace les occurrences restantes de l'ancienne adresse par la nouvelle (texte affiché, autres liens).
+	 * Si la nouvelle adresse contient l'ancienne (ex. « https://site.fr/ » → « https://site.fr/formation/ »),
+	 * les adresses déjà remplacées sont protégées : sinon elles seraient remplacées une seconde fois
+	 * (« https://site.fr/formation/formation/ », bogue des versions 1.0 à 1.3.2).
+	 */
+	public static function replace_rest( $html, $old, $new ) {
+		if ( '' === $old || false === strpos( $new, $old ) ) {
+			return str_replace( $old, $new, $html );
+		}
+		// Toutes les formes sous lesquelles la nouvelle adresse peut déjà figurer (lien, texte affiché sans « / » final).
+		$display = untrailingslashit( preg_replace( '#^(https?://[^/]+)/$#', '$1', $new ) );
+		$protect = array_values( array_unique( array( esc_url( $new ), $new, esc_html( $display ), $display, untrailingslashit( $new ) ) ) );
+		usort( $protect, function ( $a, $b ) {
+			return strlen( $b ) - strlen( $a );
+		} );
+		// Une forme qui ne contient pas l'ancienne adresse n'a pas besoin d'être protégée.
+		$protect = array_values( array_filter( $protect, function ( $p ) use ( $old ) {
+			return false !== strpos( $p, $old );
+		} ) );
+		$marks   = array();
+		foreach ( $protect as $k => $p ) {
+			$marks[ $k ] = "\x00pmcpp" . $k . "\x00";
+		}
+		$html = str_replace( $protect, $marks, $html );
+		$html = str_replace( $old, $new, $html );
+		return str_replace( $marks, $protect, $html );
+	}
+
 	/** HTML complet d'un bloc, y compris ses blocs imbriqués (éléments de liste, colonnes…). */
 	public static function full_html( $block ) {
 		if ( empty( $block['innerBlocks'] ) ) {
@@ -465,7 +494,7 @@ class PMCPP_Directory {
 						},
 						$html
 					);
-					return str_replace( $old, $new, $html );
+					return self::replace_rest( $html, $old, $new );
 				};
 				$this->blocks[ $i ] = self::map_html( $b, $swap );
 			}
