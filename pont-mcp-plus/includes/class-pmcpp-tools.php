@@ -36,6 +36,10 @@ class PMCPP_Tools {
 		);
 	}
 
+	public static function exists( $name ) {
+		return isset( self::$tools[ $name ] );
+	}
+
 	public static function allowed( $level ) {
 		return self::RANK[ PMCPP_Settings::access_level() ] >= self::RANK[ $level ];
 	}

@@ -192,6 +192,8 @@ class PMCPP_Admin {
 				</tbody></table>
 			<?php endif; ?>
 
+			<?php PMCPP_Legacy::admin_section(); ?>
+
 			<h2>Journal des actions de Claude</h2>
 			<table class="widefat striped"><thead><tr><th style="width:140px">Date</th><th style="width:180px">Outil</th><th>Action</th></tr></thead><tbody>
 			<?php foreach ( PMCPP_Log::recent( 60 ) as $row ) : ?>

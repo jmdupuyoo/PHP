@@ -2,6 +2,8 @@
 /**
  * Redirections d'adresses (301, 302, 307, 308) et pages retirées (410), appliquées par le site lui-même.
  * Stockées dans une option ; les compteurs de visites sont dans une option séparée, non chargée à chaque page.
+ * Règles par motif (source contenant « * ») : appliquées seulement si l'adresse demandée n'existe pas (404),
+ * après les règles exactes. Le motif le plus précis l'emporte. Un « * » dans la destination reprend la partie capturée.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -116,6 +118,68 @@ class PMCPP_Redirects {
 		return self::normalize_path( (string) wp_parse_url( $url, PHP_URL_PATH ) );
 	}
 
+	/** Vrai si la source est un motif (contient « * »). */
+	public static function is_pattern( $path ) {
+		return false !== strpos( (string) $path, '*' );
+	}
+
+	/** Expression régulière d'un motif : « * » = n'importe quels caractères, y compris « / ». */
+	private static function pattern_regex( $pattern ) {
+		$parts = array_map( function ( $p ) {
+			return preg_quote( $p, '#' );
+		}, explode( '*', $pattern ) );
+		return '#^' . implode( '(.*)', $parts ) . '$#u';
+	}
+
+	/** Précision d'un motif : nombre de caractères fixes (hors « * »). */
+	private static function pattern_weight( $pattern ) {
+		return strlen( str_replace( '*', '', $pattern ) );
+	}
+
+	/**
+	 * Vérifie un motif à l'enregistrement : il doit contenir assez de caractères fixes,
+	 * et sa destination ne doit pas elle-même correspondre au motif (boucle).
+	 */
+	private static function check_pattern( $path, $to ) {
+		if ( preg_match( '#\*{2,}#', $path ) ) {
+			PMCPP_Tools::fail( 'Motif invalide (« ** ») : ' . $path . '. Un seul « * » suffit, il couvre déjà plusieurs niveaux.' );
+		}
+		$fixed = trim( str_replace( '*', '', $path ), '/.' );
+		if ( strlen( $fixed ) < 3 ) {
+			PMCPP_Tools::fail( 'Motif trop large : ' . $path . '. Rediriger toutes les pages introuvables vers une même page produit des soft-404 chez Google. Donnez une extension (/*.html) ou un dossier (/ancien-dossier/*).' );
+		}
+		if ( '' !== $to && false === strpos( $to, '*' ) ) {
+			$local = self::local_path( $to );
+			if ( null !== $local && preg_match( self::pattern_regex( $path ), $local ) ) {
+				PMCPP_Tools::fail( 'Boucle de redirection : la destination ' . $local . ' correspond elle-même au motif ' . $path . '.' );
+			}
+		}
+	}
+
+	/** Cherche la règle par motif la plus précise pour un chemin. Renvoie [ motif, règle, partie capturée ] ou null. */
+	public static function match_pattern( $path ) {
+		$best = null;
+		foreach ( self::all() as $src => $r ) {
+			if ( ! self::is_pattern( $src ) || ! preg_match( self::pattern_regex( $src ), $path, $m ) ) {
+				continue;
+			}
+			if ( null === $best || self::pattern_weight( $src ) > self::pattern_weight( $best[0] ) ) {
+				$best = array( $src, $r, isset( $m[1] ) ? $m[1] : '' );
+			}
+		}
+		return $best;
+	}
+
+	/** Vrai si le chemin demandé relève de WordPress lui-même (jamais redirigé par un motif). */
+	private static function is_reserved( $path ) {
+		foreach ( self::RESERVED as $r ) {
+			if ( $path === $r || 0 === strpos( $path, $r . '/' ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	/**
 	 * Vérifie qu'une redirection source → cible ne crée pas de boucle, en tenant compte des redirections existantes.
 	 * Renvoie la chaîne suivie (chemins), ou échoue.
@@ -153,12 +217,22 @@ class PMCPP_Redirects {
 		}
 		$to      = '';
 		$warning = '';
+		$pattern = self::is_pattern( $path );
 		if ( 410 !== $code ) {
-			$to    = self::target_url( $target );
-			$chain = self::check_loop( $path, $to, $redirects );
-			if ( count( $chain ) > 2 ) {
-				$warning = 'Redirection en chaîne : ' . implode( ' → ', $chain ) . '. Mieux vaut viser directement l’adresse finale.';
+			$to = self::target_url( $target );
+			if ( $pattern ) {
+				self::check_pattern( $path, $to );
+			} else {
+				if ( false !== strpos( $to, '*' ) ) {
+					PMCPP_Tools::fail( 'Le « * » dans la destination n’est permis que si la source est un motif.' );
+				}
+				$chain = self::check_loop( $path, $to, $redirects );
+				if ( count( $chain ) > 2 ) {
+					$warning = 'Redirection en chaîne : ' . implode( ' → ', $chain ) . '. Mieux vaut viser directement l’adresse finale.';
+				}
 			}
+		} elseif ( $pattern ) {
+			self::check_pattern( $path, '' );
 		}
 		$redirects[ $path ] = array(
 			'to'      => $to,
@@ -169,6 +243,10 @@ class PMCPP_Redirects {
 		self::save( $redirects );
 		PMCPP_Log::add( 'create_redirect', $path . ' → ' . ( 410 === $code ? '410 (retirée)' : $to . ' (' . $code . ')' ), array( 'source' => $path, 'target' => $to ) );
 		$out = array_merge( array( 'source' => $path ), $redirects[ $path ] );
+		if ( $pattern ) {
+			$out['type'] = 'motif';
+			$out['info'] = 'Règle par motif : appliquée seulement aux adresses introuvables (404), après les règles exactes.';
+		}
 		if ( $warning ) {
 			$out['warning'] = $warning;
 		}
@@ -207,7 +285,8 @@ class PMCPP_Redirects {
 			$h     = is_array( $hits ) && isset( $hits[ $path ] ) ? $hits[ $path ] : array( 0, '' );
 			$out[] = array(
 				'source'   => $path,
-				'url'      => home_url( $path ),
+				'type'     => self::is_pattern( $path ) ? 'motif' : 'exacte',
+				'url'      => self::is_pattern( $path ) ? '' : home_url( $path ),
 				'target'   => $r['to'],
 				'code'     => (int) $r['code'],
 				'note'     => $r['note'],
@@ -251,10 +330,27 @@ class PMCPP_Redirects {
 		}
 		$path = self::request_path();
 		$r    = self::match( $path );
-		if ( ! $r ) {
-			return;
+		$key  = $path;
+		$by   = 'Pont MCP+';
+		if ( $r && self::is_pattern( $path ) ) {
+			$r = null; // Une adresse contenant « * » n'est jamais une règle exacte.
 		}
-		self::count_hit( $path );
+		if ( ! $r ) {
+			// Motifs : seulement pour une adresse introuvable, jamais pour une page existante.
+			if ( ! is_404() || self::is_reserved( $path ) ) {
+				return;
+			}
+			$p = self::match_pattern( $path );
+			if ( ! $p ) {
+				return;
+			}
+			list( $key, $r, $captured ) = $p;
+			if ( false !== strpos( $r['to'], '*' ) ) {
+				$r['to'] = str_replace( '*', ltrim( $captured, '/' ), $r['to'] );
+			}
+			$by = 'Pont MCP+ (motif ' . $key . ')';
+		}
+		self::count_hit( $key );
 		if ( 410 === (int) $r['code'] ) {
 			status_header( 410 );
 			nocache_headers();
@@ -263,7 +359,7 @@ class PMCPP_Redirects {
 			exit;
 		}
 		$query = isset( $_SERVER['QUERY_STRING'] ) ? (string) wp_unslash( $_SERVER['QUERY_STRING'] ) : '';
-		wp_redirect( self::destination( $r, $query ), (int) $r['code'], 'Pont MCP+' );
+		wp_redirect( self::destination( $r, $query ), (int) $r['code'], $by );
 		exit;
 	}
 

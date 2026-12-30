@@ -54,11 +54,15 @@ PMCPP_Tools::register(
 				return array( 'revision_id' => $r->ID, 'date' => $r->post_modified, 'length' => strlen( $r->post_content ), 'start' => mb_substr( $r->post_content, 0, 120 ) );
 			}, wp_get_post_revisions( $post->ID, array( 'numberposts' => 20 ) ) ) );
 		}
-		$rev = wp_get_post_revision( (int) $a['revision_id'] );
+		$rev_id = (int) $a['revision_id']; // Variable obligatoire : wp_get_post_revision() reçoit son argument par référence.
+		$rev    = wp_get_post_revision( $rev_id );
 		if ( ! $rev || (int) $rev->post_parent !== (int) $post->ID ) {
 			PMCPP_Tools::fail( 'Révision introuvable pour le CSS additionnel.' );
 		}
-		wp_update_custom_css_post( $rev->post_content );
+		$res = wp_update_custom_css_post( $rev->post_content );
+		if ( is_wp_error( $res ) ) {
+			PMCPP_Tools::fail( $res->get_error_message() );
+		}
 		PMCPP_Log::add( 'restore_custom_css', 'CSS restauré (révision du ' . $rev->post_modified . ')', array( 'id' => $post->ID ) );
 		return 'CSS restauré.';
 	},

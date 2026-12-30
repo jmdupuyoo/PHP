@@ -57,7 +57,8 @@ class PMCPP_SEO_Output {
 	}
 
 	public static function title( $title ) {
-		if ( 'pontmcp' === PMCPP_SEO::provider() && is_singular() ) {
+		// Tant que l'ancienne extension Pont MCP est active, c'est elle qui affiche ces balises.
+		if ( ! class_exists( 'Pont_MCP_Tools_SEO' ) && 'pontmcp' === PMCPP_SEO::provider() && is_singular() ) {
 			$t = get_post_meta( get_queried_object_id(), '_pmcpp_seo_title', true );
 			if ( $t ) {
 				return $t;
@@ -67,7 +68,7 @@ class PMCPP_SEO_Output {
 	}
 
 	public static function head() {
-		if ( 'pontmcp' !== PMCPP_SEO::provider() || ! is_singular() ) {
+		if ( class_exists( 'Pont_MCP_Tools_SEO' ) || 'pontmcp' !== PMCPP_SEO::provider() || ! is_singular() ) {
 			return;
 		}
 		$id   = get_queried_object_id();

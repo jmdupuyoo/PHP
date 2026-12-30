@@ -324,9 +324,13 @@ PMCPP_Tools::register(
 	array( 'revision_id' => array( 'type' => 'integer' ) ),
 	array( 'revision_id' ),
 	function ( $a ) {
-		$rev = wp_get_post_revision( (int) $a['revision_id'] );
+		$rev_id = (int) $a['revision_id']; // Variable obligatoire : wp_get_post_revision() reçoit son argument par référence.
+		$rev    = wp_get_post_revision( $rev_id );
 		if ( ! $rev ) {
 			PMCPP_Tools::fail( 'Révision introuvable.' );
+		}
+		if ( 'custom_css' === get_post_type( $rev->post_parent ) ) {
+			PMCPP_Tools::fail( 'Cette révision est celle du CSS additionnel : utilisez restore_custom_css.' );
 		}
 		$post = PMCPP_Tools::get_writable_post( $rev->post_parent );
 		PMCPP_Tools::ensure_revision( $post );

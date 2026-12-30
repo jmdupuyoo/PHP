@@ -5,7 +5,7 @@ principe de Pont MCP (rédaction, pages, médias, SEO, CSS) et ajoute des outils
 sur les annuaires de formations, un journal des actions et la restauration des versions.
 
 Elle a d'abord été conçue pour **apiculture.idlwt.com**, mais elle fonctionne sur n'importe quel
-site WordPress 5.6 ou plus récent (PHP 7.2 minimum). Testée sur WordPress 6.0.9 et 7.1.5.
+site WordPress 5.6 ou plus récent (PHP 7.4 minimum). Testée sur WordPress 6.0.9 et 7.1.5.
 Elle peut être installée à côté de Pont MCP : identifiant, adresses et réglages sont distincts.
 
 ## Installation
@@ -23,7 +23,7 @@ hébergeur bloque l'en-tête `Authorization`. Cliquez alors sur le bouton
 **Corriger la transmission de l'en-tête Authorization** dans les réglages. L'extension tente
 déjà cette correction à l'activation.
 
-## Outils (48)
+## Outils (67)
 
 | Domaine | Outils |
 |---|---|
@@ -35,6 +35,9 @@ déjà cette correction à l'activation.
 | Design | `get_custom_css`, `update_custom_css`, `restore_custom_css` |
 | Connecteur | `connector_version`, `connector_update`, `connector_rollback` |
 | Redirections | `list_redirects`, `create_redirect` (301 par défaut, 302/307/308, 410 pour une page retirée ; plusieurs à la fois), `delete_redirect`, `test_redirect`. Appliquées par le site lui-même, sans autre extension ; boucles refusées, nombre de visites redirigées affiché dans Réglages › Pont MCP+ |
+| Suivi d'audience | `get_tracking`, `set_tracking` (Google Analytics 4 ou Tag Manager, avec consentement) |
+| Apparence | `create_menu`, `assign_menu_location`, `list_widgets`, `save_widget`, `remove_widget`, `list_customizer_settings`, `update_customizer_settings` |
+| Extensions | `brevo_list_forms`, `brevo_get_form`, `brevo_save_form`, `list_snippets`, `save_snippet`, `set_snippet_active`, `insert_affiliate_link`, `list_languages`, `get_string_translations`, `update_string_translations` |
 | Annuaires | `directory_list_pages`, `directory_get_entries`, `check_links`, `directory_audit`, `directory_update_entry`, `directory_add_entry`, `directory_remove_entry`, `directory_move_entry`, `directory_apply_changes` |
 
 ### Améliorations par rapport à Pont MCP

@@ -23,6 +23,7 @@ PMCPP_Tools::register(
 	'Crée une redirection : quand un visiteur ou Google demande l’adresse source (page de ce site, même encore publiée), il est envoyé vers la destination (page de ce site ou d’un autre site). '
 	. 'source : URL complète de ce site ou chemin (/ma-page/). target : URL complète ou chemin de ce site. code : 301 par défaut (déplacement définitif, transmet le référencement) ; 410 pour une page retirée sans remplaçant (pas de target). '
 	. 'Pour en créer plusieurs d’un coup, passez « items » (liste de {source, target, code, note}). Les boucles sont refusées ; overwrite remplace une redirection existante. '
+	. 'Motifs : une source contenant « * » (ex. /*.html, /ancien-dossier/*) couvre plusieurs adresses ; elle ne s’applique qu’aux adresses introuvables (404), après les règles exactes, et le motif le plus précis l’emporte. Un « * » dans la destination reprend la partie capturée (/ancien/* → /nouveau/*). Les motifs trop larges (/*) sont refusés. '
 	. 'Vérifiez ensuite avec test_redirect. Créez la redirection seulement quand la page de destination est publiée.',
 	array(
 		'source'    => array( 'type' => 'string' ),
@@ -109,8 +110,9 @@ PMCPP_Tools::register(
 			$list = array( $a['url'] );
 		} else {
 			$list = array_map( function ( $r ) {
-				return $r['source'];
-			}, array_slice( PMCPP_Redirects::listing(), 0, 30 ) );
+				return 'motif' === $r['type'] ? '' : $r['source'];
+			}, PMCPP_Redirects::listing() );
+			$list = array_values( array_filter( $list ) );
 		}
 		$out = array();
 		foreach ( array_slice( $list, 0, 30 ) as $u ) {
@@ -126,6 +128,11 @@ PMCPP_Tools::register(
 				$row['location'] = $loc;
 				$by              = wp_remote_retrieve_header( $res, 'x-redirect-by' );
 				$row['by']       = $by ? $by : '';
+				if ( $by && false !== strpos( $by, '(motif ' ) ) {
+					$row['rule'] = 'motif';
+				} elseif ( 'Pont MCP+' === $by ) {
+					$row['rule'] = 'exacte';
+				}
 				$dest            = wp_remote_get( $loc, array( 'timeout' => 15, 'redirection' => 5, 'sslverify' => false ) );
 				$row['destination_status'] = is_wp_error( $dest ) ? $dest->get_error_message() : (int) wp_remote_retrieve_response_code( $dest );
 			}
