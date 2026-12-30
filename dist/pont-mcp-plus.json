@@ -1,6 +1,6 @@
 {
-  "version": "1.4.0",
-  "sha256": "0fde846a12d05404c160f2bb32873c8271ad4124d6a2eb2ed3938ee6df6f46a0",
-  "changelog": "Redirections d'adresses : list_redirects, create_redirect (301, 410…, plusieurs à la fois), delete_redirect, test_redirect. Pour déplacer des pages vers un autre site (ex. fiches de races vers le blog) sans perdre visiteurs ni référencement.",
-  "published": "2026-12-03T12:07:15Z"
+  "version": "1.5.3",
+  "sha256": "855d0ceb302602257b98baf220b9a2670073f4a57f058da6dcbe5c446f0ed376",
+  "changelog": "Répare le retour à une version précédente : restore_revision (pages, articles) et restore_custom_css échouaient à chaque appel. Ajoute, depuis la 1.4.0 : redirections par motif (*), suivi d'audience avec consentement, menus, widgets, options du thème, formulaires Brevo, extraits de code, liens affiliés Amazon et Polylang. PHP 7.4 minimum.",
+  "published": "2026-12-30T17:40:09Z"
 }
